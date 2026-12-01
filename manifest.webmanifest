@@ -1,0 +1,21 @@
+
+{
+  "name": "HT Mignon Official",
+  "short_name": "HT Mignon",
+  "description": "L'univers artistique officiel de HT Mignon Atahora, chanteur et rappeur congolais.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
