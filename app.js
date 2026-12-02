@@ -1,8 +1,32 @@
 
-// HT MIGNON OFFICIAL
-// Application artistique officielle
+
+/* =====================================
+   HT MIGNON OFFICIAL
+   APPLICATION ARTISTIQUE
+===================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
+
+  // DONNEES CENTRALES
+  const data = window.HTMignonContent || {};
+
+  const musiques = data.musics || [];
+  const videos = data.videos || [];
+  const photos = data.photos || [];
+  const actualites = data.news || [];
+
+  // PROTECTION DU TEXTE HTML
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (c) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c];
+    });
+  }
 
   // MENU DE NAVIGATION
   const menuBtn = document.getElementById("menuBtn");
@@ -20,56 +44,109 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // DONNÉES MUSICALES
-  const musiques = [
-    {
-      titre: "ZALA PRÊT",
-      artiste: "HT Mignon",
-      description: "Nouvelle musique"
-    },
-    {
-      titre: "ESPOIR",
-      artiste: "HT Mignon",
-      description: "Un message d'espoir"
-    },
-    {
-      titre: "TAC TIC FLOW",
-      artiste: "HT Mignon",
-      description: "Univers Drill"
-    }
-  ];
+  // AFFICHAGE DES MUSIQUES
+  const musicList = document.getElementById("musicList");
 
-  // DONNÉES VIDÉOS
-  const videos = [];
+  if (musicList) {
+    musicList.innerHTML = musiques.length
+      ? musiques.map(function (music) {
+          return `
+            <article class="item">
+              ${music.cover ? `
+                <img class="cover"
+                     src="${escapeHTML(music.cover)}"
+                     alt="${escapeHTML(music.title)}">
+              ` : ""}
+              <h3>${escapeHTML(music.title)}</h3>
+              <p>${escapeHTML(music.artist || "HT Mignon")}</p>
+              <p>${escapeHTML(music.description || "")}</p>
+              ${music.audio ? `
+                <audio controls preload="none">
+                  <source src="${escapeHTML(music.audio)}">
+                  Votre navigateur ne supporte pas la lecture audio.
+                </audio>
+              ` : "<p>Audio bientôt disponible.</p>"}
+            </article>
+          `;
+        }).join("")
+      : "<p>Aucune musique publiée pour le moment.</p>";
+  }
 
-  // GALERIE PHOTOS
-  const photos = [];
+  // AFFICHAGE DES VIDEOS YOUTUBE
+  const videoList = document.getElementById("videoList");
 
-  // ACTUALITÉS
-  const actualites = [
-    {
-      titre: "Bienvenue dans mon univers",
-      contenu: "Suivez mes projets, mes chansons et mes prochaines sorties."
-    }
-  ];
+  if (videoList) {
+    videoList.innerHTML = videos.length
+      ? videos.map(function (video) {
+          const id = String(video.youtubeId || "");
 
-  // AFFICHAGE DES ACTUALITÉS
+          const validId = /^[a-zA-Z0-9_-]{11}$/.test(id);
+
+          return `
+            <article class="item">
+              <h3>${escapeHTML(video.title)}</h3>
+              <p>${escapeHTML(video.description || "")}</p>
+              ${validId ? `
+                <iframe
+                  width="100%"
+                  height="220"
+                  src="https://www.youtube-nocookie.com/embed/${id}"
+                  title="${escapeHTML(video.title)}"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              ` : "<p>Vidéo bientôt disponible.</p>"}
+            </article>
+          `;
+        }).join("")
+      : "<p>Aucun clip publié pour le moment.</p>";
+  }
+
+  // AFFICHAGE DE LA GALERIE
+  const galleryList = document.getElementById("galleryList");
+
+  if (galleryList) {
+    galleryList.innerHTML = photos.length
+      ? photos.map(function (photo) {
+          const url = typeof photo === "string" ? photo : photo.image;
+
+          return url ? `
+            <article class="item">
+              <img class="cover"
+                   src="${escapeHTML(url)}"
+                   alt="Photo HT Mignon"
+                   loading="lazy">
+            </article>
+          ` : "";
+        }).join("")
+      : "<p>Mes photos seront bientôt disponibles.</p>";
+  }
+
+  // AFFICHAGE DES ACTUALITES
   const newsList = document.getElementById("newsList");
 
   if (newsList) {
-    newsList.innerHTML = actualites.map(function (news) {
-      return `
-        <article class="item">
-          <h3>${news.titre}</h3>
-          <p>${news.contenu}</p>
-        </article>
-      `;
-    }).join("");
+    newsList.innerHTML = actualites.length
+      ? actualites.map(function (news) {
+          return `
+            <article class="item">
+              ${news.image ? `
+                <img class="cover"
+                     src="${escapeHTML(news.image)}"
+                     alt="${escapeHTML(news.title)}">
+              ` : ""}
+              <h3>${escapeHTML(news.title)}</h3>
+              <p>${escapeHTML(news.date || "")}</p>
+              <p>${escapeHTML(news.description || "")}</p>
+            </article>
+          `;
+        }).join("")
+      : "<p>Aucune actualité publiée.</p>";
   }
 
-  // INFORMATIONS POUR LES PROCHAINES FONCTIONNALITÉS
-  console.log("Bienvenue dans HT Mignon Official !");
-  console.log("Musiques :", musiques);
+  console.log("HT Mignon Official est opérationnel !");
+});
+
   console.log("Vidéos :", videos);
   console.log("Photos :", photos);
 
