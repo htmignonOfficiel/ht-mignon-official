@@ -1,7 +1,8 @@
+
 /* ==========================================
    HT MIGNON OFFICIAL
    CENTRE DE CONTENU ARTISTIQUE
-   Artiste : HT Mignon ATAHORA
+   HT MIGNON ATAHORA
 ========================================== */
 
 window.HTMignonContent = {
@@ -21,7 +22,7 @@ window.HTMignonContent = {
     },
 
     {
-      title: "CHALLENGE",
+      title: "DÉFI",
       artist: "HT Mignon feat. Elil Vince",
       cover: "",
       audio: "HT MIGNON X ELIL VINCE [Challege ]_officiel_audio_2026 ZULU 16 (1).mp3",
@@ -87,40 +88,54 @@ window.HTMignonContent = {
   ],
 
   // ========================================
-  // MES CLIPS ET VIDEOS
+  // MES CLIPS ET VIDÉOS
   // ========================================
 
   videos: [
+
     {
       title: "Mes clips officiels",
       youtubeId: "",
-      description: "Retrouvez les clips officiels de HT Mignon."
+      description: "Retrouvez tous mes clips officiels sur YouTube."
     }
+
   ],
 
   // ========================================
   // MA GALERIE PHOTOS
   // ========================================
 
-  photos: [],
+  photos: [
+
+  ],
 
   // ========================================
-  // MES ACTUALITES
+  // MES ACTUALITÉS
   // ========================================
 
   news: [
+
     {
       title: "Bienvenue dans mon univers",
       date: "2026-12-03",
       image: "",
-      description: "Bienvenue sur la plateforme officielle de HT Mignon ATAHORA. Retrouvez mes chansons, mes clips, mes photos et toutes mes actualités."
+      description: "Bienvenue sur la plateforme officielle de HT Mignon ATAHORA. Retrouvez mes 9 chansons, mes clips, mes photos et toutes mes actualités."
     },
+
     {
       title: "Découvrez mes 9 chansons",
       date: "2026-12-03",
       image: "",
       description: "Découvrez les différentes réalisations musicales de HT Mignon ATAHORA sur son application officielle."
+    },
+
+    {
+      title: "TACTIQUE FLOW",
+      date: "2026-12-03",
+      image: "",
+      description: "Découvrez TACTIQUE FLOW, une réalisation musicale de HT Mignon ATAHORA."
     }
+
   ]
 
 };
