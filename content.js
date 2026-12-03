@@ -1,100 +1,126 @@
-<CodeBlock language="javascript" editable>
-/* ==================================
+/* ==========================================
    HT MIGNON OFFICIAL
    CENTRE DE CONTENU ARTISTIQUE
-================================== */
+   Artiste : HT Mignon ATAHORA
+========================================== */
 
 window.HTMignonContent = {
 
-// MES CHANSONS
-musics: [
-{
-title: "FAUT NA SIMBA",
-artist: "G Boy 47 feat. HT Mignon",
-cover: "",
-audio: "G_Boy_47_feat.HT_Mignon–_Faut_na_Simba_L’AR__NSTRUMENTAL(128k) (1) (1).mp3",
-description: "Collaboration musicale"
-},
-{
-title: "CHALLENGE",
-artist: "HT Mignon feat. Elil Vince",
-cover: "",
-audio: "HT MIGNON X ELIL VINCE [Challege ]officiel_audio_2026 ZULU 16 (1).mp3",
-description: "Audio officiel 2026"
-},
-{
-title: "YOKA FLOW",
-artist: "HT Mignon",
-cover: "",
-audio: "HT_Mignon_YOKA_FLOW_Clips_Officiel(128k).mp3",
-description: "Mon univers musical"
-},
-{
-title: "ZALA PRÊT",
-artist: "HT Mignon",
-cover: "",
-audio: "HT_Mignon_ZALA_PRET_Clips_Officiel_Omoni_prod_05042026(128k).mp3",
-description: "Nouvelle sortie musicale"
-},
-{
-title: "JE SUIS DIPLÔMÉ",
-artist: "HT Mignon",
-cover: "",
-audio: "HT_Mignon_je_suis_diplomé_e__vidéo_officiel(128k).mp3",
-description: "Audio officiel"
-},
-{
-title: "DANCE YA MAPUKA",
-artist: "HT Mignon feat. HK 75 Kussogo & Young Beriz",
-cover: "",
-audio: "HT_Mignon_x_HK_75_Kussogo_x_Young_Beriz_Dance_ya_mapuka_audio_officiel_20250808(128k).mp3",
-description: "Dance ya Mapuka"
-},
-{
-title: "MBOKA NANGA",
-artist: "HT Mignon",
-cover: "",
-audio: "HT_mignon_mboka_nanga_audio_officiel_20243005(128k).mp3",
-description: "Audio officiel"
-},
-{
-title: "LA VIE QU'ON MÈNE",
-artist: "HT Mignon feat. HK 75 Kussogo",
-cover: "",
-audio: "LA VIE QU'ON MENENT HT MIGON X HK 75 Kussogo(1).mp3",
-description: "La vie qu'on mène"
-},
-{
-title: "TACTIQUE FLOW",
-artist: "HT Mignon",
-cover: "",
-audio: "HT Mignon TACTIQUE FLOW audio Officiel.mp3",
-description: "Mon univers Drill"
-}
-],
+  // ========================================
+  // MES 9 CHANSONS OFFICIELLES
+  // ========================================
 
-// MES CLIPS ET VIDEOS
+  musics: [
+
+    {
+      title: "FAUT NA SIMBA",
+      artist: "G Boy 47 feat. HT Mignon",
+      cover: "",
+      audio: "G_Boy_47_feat._HT_Mignon_–_Faut_na_Simba_L’AR__NSTRUMENTAL(128k) (1) (1).mp3",
+      description: "Collaboration musicale"
+    },
+
+    {
+      title: "CHALLENGE",
+      artist: "HT Mignon feat. Elil Vince",
+      cover: "",
+      audio: "HT MIGNON X ELIL VINCE [Challege ]_officiel_audio_2026 ZULU 16 (1).mp3",
+      description: "Audio officiel 2026"
+    },
+
+    {
+      title: "YOKA FLOW",
+      artist: "HT Mignon",
+      cover: "",
+      audio: "HT_Mignon_YOKA_FLOW_Clips_Officiel_(128k).mp3",
+      description: "Clip et audio officiel"
+    },
+
+    {
+      title: "ZALA PRÊT",
+      artist: "HT Mignon",
+      cover: "",
+      audio: "HT_Mignon_ZALA_PRET_Clips_Officiel_Omoni_prod_05042026(128k).mp3",
+      description: "Nouvelle sortie musicale"
+    },
+
+    {
+      title: "JE SUIS DIPLÔMÉ",
+      artist: "HT Mignon",
+      cover: "",
+      audio: "HT_Mignon_je_suis_diplomé_e__vidéo_officiel(128k).mp3",
+      description: "Audio officiel"
+    },
+
+    {
+      title: "DANCE YA MAPUKA",
+      artist: "HT Mignon feat. HK 75 Kussogo & Young Beriz",
+      cover: "",
+      audio: "HT_Mignon_x_HK_75_Kussogo_x_Young_Beriz_Dance_ya_mapuka_audio_officiel_20250808(128k).mp3",
+      description: "Dance ya Mapuka"
+    },
+
+    {
+      title: "MBOKA NANGA",
+      artist: "HT Mignon",
+      cover: "",
+      audio: "HT_mignon_mboka_nanga_audio_officiel_20243005(128k).mp3",
+      description: "Audio officiel"
+    },
+
+    {
+      title: "LA VIE QU'ON MÈNE",
+      artist: "HT Mignon feat. HK 75 Kussogo",
+      cover: "",
+      audio: "LA VIE QU'ON MENENT HT MIGON X HK 75 Kussogo(1).mp3",
+      description: "La vie qu'on mène"
+    },
+
+    {
+      title: "TACTIQUE FLOW",
+      artist: "HT Mignon",
+      cover: "",
+      audio: "HT Mignon TACTIQUE FLOW audio Officiel.mp3",
+      description: "Mon univers Drill"
+    }
+
+  ],
+
+  // ========================================
+  // MES CLIPS ET VIDEOS
+  // ========================================
+
   videos: [
     {
       title: "Mes clips officiels",
       youtubeId: "",
-      description: "Retrouvez mes réalisations."
+      description: "Retrouvez les clips officiels de HT Mignon."
     }
   ],
 
-// MA GALERIE PHOTOS
-  photos: [
-  ],
+  // ========================================
+  // MA GALERIE PHOTOS
+  // ========================================
 
-// MES ACTUALITES
+  photos: [],
+
+  // ========================================
+  // MES ACTUALITES
+  // ========================================
+
   news: [
     {
       title: "Bienvenue dans mon univers",
       date: "2026-12-03",
       image: "",
-      description: "Bienvenue sur la plateforme officielle de HT Mignon Atahora. Retrouvez mes chansons, mes clips, mes photos et mes actualités."
+      description: "Bienvenue sur la plateforme officielle de HT Mignon ATAHORA. Retrouvez mes chansons, mes clips, mes photos et toutes mes actualités."
+    },
+    {
+      title: "Découvrez mes 9 chansons",
+      date: "2026-12-03",
+      image: "",
+      description: "Découvrez les différentes réalisations musicales de HT Mignon ATAHORA sur son application officielle."
     }
   ]
 
 };
-</CodeBlock>
