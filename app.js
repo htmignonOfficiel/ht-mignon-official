@@ -1,19 +1,18 @@
 
-
-/* =====================================
+/* ==========================================
    HT MIGNON OFFICIAL
    APPLICATION ARTISTIQUE
-===================================== */
+========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
   // DONNEES CENTRALES
   const data = window.HTMignonContent || {};
 
-  const musiques = data.musics || [];
-  const videos = data.videos || [];
-  const photos = data.photos || [];
-  const actualites = data.news || [];
+  const musiques = Array.isArray(data.musics) ? data.musics : [];
+  const videos = Array.isArray(data.videos) ? data.videos : [];
+  const photos = Array.isArray(data.photos) ? data.photos : [];
+  const actualites = Array.isArray(data.news) ? data.news : [];
 
   // PROTECTION DU TEXTE HTML
   function escapeHTML(value) {
@@ -50,24 +49,44 @@ document.addEventListener("DOMContentLoaded", function () {
   if (musicList) {
     musicList.innerHTML = musiques.length
       ? musiques.map(function (music) {
+
+          const audioPath = music.audio
+            ? encodeURI(String(music.audio))
+            : "";
+
           return `
             <article class="item">
+
               ${music.cover ? `
-                <img class="cover"
-                     src="${escapeHTML(music.cover)}"
-                     alt="${escapeHTML(music.title)}">
-              ` : ""}
+                <img
+                  class="cover"
+                  src="${escapeHTML(music.cover)}"
+                  alt="${escapeHTML(music.title)}"
+                  loading="lazy">
+              ` : `
+                <div class="cover">🎵</div>
+              `}
+
               <h3>${escapeHTML(music.title)}</h3>
+
               <p>${escapeHTML(music.artist || "HT Mignon")}</p>
+
               <p>${escapeHTML(music.description || "")}</p>
-              ${music.audio ? `
+
+              ${audioPath ? `
                 <audio controls preload="none">
-                  <source src="${escapeHTML(music.audio)}">
+                  <source
+                    src="${escapeHTML(audioPath)}"
+                    type="audio/mpeg">
                   Votre navigateur ne supporte pas la lecture audio.
                 </audio>
-              ` : "<p>Audio bientôt disponible.</p>"}
+              ` : `
+                <p>Audio bientôt disponible.</p>
+              `}
+
             </article>
           `;
+
         }).join("")
       : "<p>Aucune musique publiée pour le moment.</p>";
   }
@@ -78,14 +97,17 @@ document.addEventListener("DOMContentLoaded", function () {
   if (videoList) {
     videoList.innerHTML = videos.length
       ? videos.map(function (video) {
-          const id = String(video.youtubeId || "");
 
+          const id = String(video.youtubeId || "");
           const validId = /^[a-zA-Z0-9_-]{11}$/.test(id);
 
           return `
             <article class="item">
+
               <h3>${escapeHTML(video.title)}</h3>
+
               <p>${escapeHTML(video.description || "")}</p>
+
               ${validId ? `
                 <iframe
                   width="100%"
@@ -95,9 +117,13 @@ document.addEventListener("DOMContentLoaded", function () {
                   loading="lazy"
                   allowfullscreen>
                 </iframe>
-              ` : "<p>Vidéo bientôt disponible.</p>"}
+              ` : `
+                <p>Vidéo bientôt disponible.</p>
+              `}
+
             </article>
           `;
+
         }).join("")
       : "<p>Aucun clip publié pour le moment.</p>";
   }
@@ -108,16 +134,21 @@ document.addEventListener("DOMContentLoaded", function () {
   if (galleryList) {
     galleryList.innerHTML = photos.length
       ? photos.map(function (photo) {
-          const url = typeof photo === "string" ? photo : photo.image;
+
+          const url = typeof photo === "string"
+            ? photo
+            : photo.image;
 
           return url ? `
             <article class="item">
-              <img class="cover"
-                   src="${escapeHTML(url)}"
-                   alt="Photo HT Mignon"
-                   loading="lazy">
+              <img
+                class="cover"
+                src="${escapeHTML(url)}"
+                alt="Photo HT Mignon"
+                loading="lazy">
             </article>
           ` : "";
+
         }).join("")
       : "<p>Mes photos seront bientôt disponibles.</p>";
   }
@@ -128,26 +159,36 @@ document.addEventListener("DOMContentLoaded", function () {
   if (newsList) {
     newsList.innerHTML = actualites.length
       ? actualites.map(function (news) {
+
           return `
             <article class="item">
+
               ${news.image ? `
-                <img class="cover"
-                     src="${escapeHTML(news.image)}"
-                     alt="${escapeHTML(news.title)}">
+                <img
+                  class="cover"
+                  src="${escapeHTML(news.image)}"
+                  alt="${escapeHTML(news.title)}"
+                  loading="lazy">
               ` : ""}
+
               <h3>${escapeHTML(news.title)}</h3>
+
               <p>${escapeHTML(news.date || "")}</p>
+
               <p>${escapeHTML(news.description || "")}</p>
+
             </article>
           `;
+
         }).join("")
       : "<p>Aucune actualité publiée.</p>";
   }
 
+  // CONFIRMATION
   console.log("HT Mignon Official est opérationnel !");
-});
-
-  console.log("Vidéos :", videos);
-  console.log("Photos :", photos);
+  console.log("Nombre de chansons :", musiques.length);
+  console.log("Vidéos :", videos.length);
+  console.log("Photos :", photos.length);
+  console.log("Actualités :", actualites.length);
 
 });
