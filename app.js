@@ -21,19 +21,27 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Corriger les noms des fichiers audio sans double encodage.
+  // Préparer correctement le chemin du fichier audio.
   function audioURL(filename) {
     if (!filename) return "";
 
-    let name = String(filename);
+    let name = String(filename).trim();
+
+    if (/^https?:\/\//i.test(name)) {
+      return name;
+    }
 
     try {
       name = decodeURIComponent(name);
     } catch (error) {
-      // Le nom était peut-être déjà écrit normalement.
+      // Conserver le nom original si le décodage échoue.
     }
 
-    return "./" + encodeURIComponent(name);
+    name = name.replace(/^\.\/+/, "");
+
+    return "./" + name.split("/").map(function (part) {
+      return encodeURIComponent(part);
+    }).join("/");
   }
 
   // Menu mobile
@@ -57,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (musicList) {
     musicList.innerHTML = musiques.length
-      ? musiques.map(function (music, index) {
+      ? musiques.map(function (music) {
           const src = audioURL(music.audio);
 
           return `
@@ -67,16 +75,18 @@ document.addEventListener("DOMContentLoaded", function () {
                     alt="${escapeHTML(music.title)}" loading="lazy">`
                 : `<div class="cover">🎵</div>`}
 
-              <h3>${escapeHTML(music.title)}</h3>
+              <h3>${escapeHTML(music.title || "Titre sans nom")}</h3>
               <p>${escapeHTML(music.artist || "HT Mignon")}</p>
               <p>${escapeHTML(music.description || "")}</p>
 
               ${src
-                ? `<audio controls preload="none" class="audio-player">
+                ? `<audio controls preload="metadata"
+                    class="audio-player" style="width:100%">
                     <source src="${escapeHTML(src)}" type="audio/mpeg">
+                    Votre navigateur ne peut pas lire ce fichier audio.
                    </audio>
                    <p class="audio-status" aria-live="polite"></p>`
-                : `<p>Fichier audio à ajouter.</p>`}
+                : `<p class="audio-status">Fichier audio à ajouter.</p>`}
             </article>
           `;
         }).join("")
@@ -85,10 +95,16 @@ document.addEventListener("DOMContentLoaded", function () {
     musicList.querySelectorAll("audio").forEach(function (player) {
       player.addEventListener("error", function () {
         const status = player.parentElement.querySelector(".audio-status");
+
         if (status) {
           status.textContent =
-            "Impossible de charger ce fichier audio. Vérifiez son nom sur GitHub.";
+            "Fichier introuvable : vérifiez le nom exact du MP3 sur GitHub.";
         }
+      });
+
+      player.addEventListener("playing", function () {
+        const status = player.parentElement.querySelector(".audio-status");
+        if (status) status.textContent = "";
       });
     });
   }
