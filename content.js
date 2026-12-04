@@ -8,7 +8,7 @@ window.HTMignonContent = {
       description: "Collaboration musicale"
     },
     {
-      title: "DÉFI",
+      title: "NORD UBANGI JE T’AIME",
       artist: "HT Mignon feat. Elil Vince",
       audio: "",
       description: "Audio officiel"
