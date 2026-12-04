@@ -7,6 +7,7 @@ window.HTMignonContent = {
       audio: "G_Boy_47_feat._HT_Mignon_–_NAO BOULER BA L’AR(128k) (1) (1).mp3",
       description: "Collaboration musicale"
     },
+    {
     title: "NORD UBANGI JE T’AIME",
   audio: "HT_MIGNON_ELIL_VINCE DÉFI NORD UBANGI JE T’AIME.mp3"
 },
@@ -34,7 +35,8 @@ window.HTMignonContent = {
       audio: "HT_Mignon_x_HK_75_Kussogo_x_Young_Beriz_Dance_ya_mapuka_audio_officiel_20250808(128k).mp3",
       description: "Dance ya Mapuka"
     },
-   title: "MBOKA NANGA",
+   {
+     title: "MBOKA NANGA",
   audio: "HT MIGNON MBOKA NANGA AUDIO OFFICIEL.mp3"
 },
     {
