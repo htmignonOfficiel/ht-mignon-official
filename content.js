@@ -8,11 +8,9 @@ window.HTMignonContent = {
       description: "Collaboration musicale"
     },
     {
-      title: "NORD UBANGI JE T’AIME",
-      artist: "HT Mignon feat. Elil Vince",
-      audio: "",
-      description: "Audio officiel"
-    },
+  title: "NORD UBANGI JE T’AIME",
+  audio: "HT_MIGNON_ELIL_VINCE DÉFI NORD UBANGI JE T’AIME.mp3"
+},
     {
       title: "YOKA FLOW",
       artist: "HT Mignon",
