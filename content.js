@@ -7,12 +7,9 @@ window.HTMignonContent = {
       audio: "G_Boy_47_feat._HT_Mignon_–_NAO BOULER BA L’AR(128k) (1) (1).mp3",
       description: "Collaboration musicale"
     },
-    {
-      title: "NORD UBANGI JE T’AIME",
-      artist: "HT Mignon feat. Elil Vince",
-      audio: "HT_MIGNON_ELIL_VINCE DÉFI NORD UBANGI JE T’AIME",
-      description: "Une déclaration d'amour au Nord-Ubangi"
-    },
+    title: "NORD UBANGI JE T’AIME",
+  audio: "HT_MIGNON_ELIL_VINCE DÉFI NORD UBANGI JE T’AIME.mp3"
+},
     {
       title: "YOKA FLOW",
       artist: "HT Mignon",
@@ -37,12 +34,9 @@ window.HTMignonContent = {
       audio: "HT_Mignon_x_HK_75_Kussogo_x_Young_Beriz_Dance_ya_mapuka_audio_officiel_20250808(128k).mp3",
       description: "Dance ya Mapuka"
     },
-    {
-      title: "MBOKA NANGA",
-      artist: "HT Mignon",
-      audio: "HT MIGNON MBOKA NANGA AUDIO OFFICIEL",
-      description: "Audio officiel"
-    },
+   title: "MBOKA NANGA",
+  audio: "HT MIGNON MBOKA NANGA AUDIO OFFICIEL.mp3"
+},
     {
       title: "LA VIE QU'ON MÈNE",
       artist: "HT Mignon feat. HK 75 Kussogo",
@@ -50,11 +44,9 @@ window.HTMignonContent = {
       description: "La vie qu'on mène"
     },
     {
-      title: "TACTIQUE FLOW",
-      artist: "HT Mignon",
-      audio: "HT Mignon TACTIQUE FLOW audio Officiel.mp3",
-      description: "Mon univers Drill"
-    }
+  title: "TACTIQUE FLOW",
+  audio: "HT Mignon TACTIQUE FLOW audio Officiel.mp3"
+}
   ],
 
   videos: [
