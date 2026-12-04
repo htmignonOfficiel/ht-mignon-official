@@ -51,8 +51,11 @@ document.addEventListener("DOMContentLoaded", function () {
       ? musiques.map(function (music) {
 
           const audioPath = music.audio
-            ? encodeURI(String(music.audio))
-            : "";
+  ? String(music.audio)
+      .split("/")
+      .map(part => encodeURIComponent(part))
+      .join("/")
+  : "";
 
           return `
             <article class="item">
