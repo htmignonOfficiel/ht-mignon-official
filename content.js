@@ -8,9 +8,11 @@ window.HTMignonContent = {
       description: "Collaboration musicale"
     },
     {
-    title: "NORD UBANGI JE T’AIME",
-  audio: "HT_MIGNON_ELIL_VINCE DÉFI NORD UBANGI JE T’AIME.mp3"
-},
+      title: "NORD UBANGI JE T’AIME",
+      artist: "HT Mignon feat. Elil Vince",
+      audio: "HT_MIGNON_ELIL_VINCE DÉFI NORD UBANGI JE T’AIME.mp3",
+      description: "Hommage au Nord-Ubangi"
+    },
     {
       title: "YOKA FLOW",
       artist: "HT Mignon",
@@ -35,20 +37,24 @@ window.HTMignonContent = {
       audio: "HT_Mignon_x_HK_75_Kussogo_x_Young_Beriz_Dance_ya_mapuka_audio_officiel_20250808(128k).mp3",
       description: "Dance ya Mapuka"
     },
-   {
-     title: "MBOKA NANGA",
-  audio: "HT MIGNON MBOKA NANGA AUDIO OFFICIEL.mp3"
-},
+    {
+      title: "MBOKA NANGA",
+      artist: "HT Mignon",
+      audio: "HT MIGNON MBOKA NANGA AUDIO OFFICIEL.mp3",
+      description: "Audio officiel"
+    },
     {
       title: "LA VIE QU'ON MÈNE",
       artist: "HT Mignon feat. HK 75 Kussogo",
       audio: "",
-      description: "La vie qu'on mène"
+      description: "Audio à ajouter"
     },
     {
-  title: "TACTIQUE FLOW",
-  audio: "HT Mignon TACTIQUE FLOW audio Officiel.mp3"
-}
+      title: "TACTIQUE FLOW",
+      artist: "HT Mignon",
+      audio: "HT Mignon TACTIQUE FLOW audio Officiel.mp3",
+      description: "Mon univers Drill"
+    }
   ],
 
   videos: [
