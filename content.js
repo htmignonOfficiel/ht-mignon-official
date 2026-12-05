@@ -1,5 +1,6 @@
 window.HTMignonContent = {
-  // Titres audio déjà présents dans le dépôt.
+  // Les fichiers MP3 doivent exister réellement dans le dépôt pour être lus.
+  // Quatre titres disposent actuellement d'un fichier audio valide.
   musics: [
     {
       title: "YOKA FLOW",
@@ -20,31 +21,30 @@ window.HTMignonContent = {
       description: "Audio officiel"
     },
     {
-      title: "MBOKA NANGA",
-      artist: "HT Mignon",
-      audio: "assets/music/mboka-nanga.mp3",
-      description: "Audio officiel"
-    },
-    {
-      title: "TACTIQUE FLOW",
-      artist: "HT Mignon",
-      audio: "assets/music/tactique-flow.mp3",
-      description: "Audio officiel"
-    },
-    {
-      title: "NAO BOULEZ BA L’AR",
-      artist: "HT Mignon feat. G BOY 47",
-      audio: "assets/music/nao-boulez-ba-lar.mp3",
-      description: "Audio officiel"
-    },
-    {
       title: "DANCE YA MAPUKA",
       artist: "HT Mignon feat. HK 75 Kussogo & Young Beriz",
       audio: "HT_Mignon_x_HK_75_Kussogo_x_Young_Beriz_Dance_ya_mapuka_audio_officiel_20250808(128k).mp3",
       description: "Collaboration musicale"
+    },
+    {
+      title: "MBOKA NANGA",
+      artist: "HT Mignon",
+      audio: null,
+      description: "Le fichier MP3 original doit être ajouté au dépôt."
+    },
+    {
+      title: "TACTIQUE FLOW",
+      artist: "HT Mignon",
+      audio: null,
+      description: "Le fichier MP3 original doit être ajouté au dépôt."
+    },
+    {
+      title: "NAO BOULEZ BA L’AR",
+      artist: "HT Mignon feat. G BOY 47",
+      audio: null,
+      description: "Le fichier MP3 original doit être ajouté au dépôt."
     }
   ],
-  // Clips YouTube communiqués par l'artiste, dans l'ordre des affiches envoyées.
   videos: [
     { title: "DANCE YA MAPUKA", youtubeId: "JP0zVOrzpVI", description: "HT Mignon feat. HK-75 Kussogo & Young Beriz" },
     { title: "TACTIQUE FLOW", youtubeId: "ktFKAUZwE8E", description: "Clip officiel de HT Mignon" },
