@@ -1,18 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HT Mignon H2">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#102b52"/>
+      <stop offset="0" stop-color="#12345f"/>
       <stop offset="0.58" stop-color="#071426"/>
       <stop offset="1" stop-color="#020914"/>
     </linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffe6a1"/>
-      <stop offset="1" stop-color="#d49a35"/>
+      <stop offset="0" stop-color="#ffe7a6"/>
+      <stop offset="1" stop-color="#d69a36"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="url(#gold)" stroke-width="12"/>
-  <path d="M112 118h58v112h88V118h58v276h-58V283h-88v111h-58z" fill="#f7f9fc"/>
-  <path d="M355 177c18-32 48-49 83-49 49 0 79 30 79 74 0 33-17 55-48 86l-51 50h103v56H328v-45l99-98c20-20 31-33 31-48 0-15-10-25-25-25-17 0-30 11-40 29z" fill="url(#gold)" transform="translate(-24 0) scale(.92 1)"/>
-  <path d="M104 438h304" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+  <text x="256" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="238" font-weight="800" letter-spacing="-16">
+    <tspan fill="#f7f9fc">H</tspan><tspan fill="url(#gold)">2</tspan>
+  </text>
+  <path d="M104 420h304" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
 </svg>
