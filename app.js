@@ -57,6 +57,33 @@ document.addEventListener("DOMContentLoaded", function () {
     }));
   }
 
+
+  // Recherche générale dans les titres, vidéos et actualités.
+  const siteSearch = $("siteSearch");
+  const siteSearchResults = $("siteSearchResults");
+  siteSearch?.addEventListener("input", () => {
+    const term = siteSearch.value.trim().toLocaleLowerCase("fr");
+    if (!siteSearchResults) return;
+    if (!term) { siteSearchResults.hidden = true; siteSearchResults.innerHTML = ""; return; }
+    const matches = [];
+    tracks.forEach(item => {
+      if ([item.title, item.artist, item.description].join(" ").toLocaleLowerCase("fr").includes(term))
+        matches.push({type:"Musique", title:item.title, detail:item.artist, href:"#musique"});
+    });
+    videos.forEach(item => {
+      if ([item.title, item.description].join(" ").toLocaleLowerCase("fr").includes(term))
+        matches.push({type:"Vidéo", title:item.title, detail:item.description || "Clip officiel", href:"#videos"});
+    });
+    news.forEach(item => {
+      if ([item.title, item.description].join(" ").toLocaleLowerCase("fr").includes(term))
+        matches.push({type:"Actualité", title:item.title, detail:item.description, href:"#actualites"});
+    });
+    siteSearchResults.innerHTML = matches.length
+      ? matches.slice(0,12).map(item => '<a class="search-result" href="' + item.href + '"><small>' + escapeHTML(item.type) + '</small><strong>' + escapeHTML(item.title) + '</strong><span>' + escapeHTML(item.detail) + '</span></a>').join("")
+      : '<p class="search-no-result">Aucun résultat. Essaie un autre mot-clé.</p>';
+    siteSearchResults.hidden = false;
+  });
+
   // Bibliothèque musicale, recherche, téléchargement et minutage réel du lecteur.
   const musicList = $("musicList");
   const musicSearch = $("musicSearch");
@@ -146,9 +173,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const galleryList = $("galleryList");
   if (galleryList) {
     const validPhotos = photos.map(photo => typeof photo === "string" ? { image: photo, alt: "HT Mignon" } : photo)
-      .filter(photo => safeURL(photo.image));
+      .filter(photo => photo.image && (safeURL(photo.image) || !/^[a-z]+:/i.test(photo.image)));
     galleryList.innerHTML = validPhotos.length ? validPhotos.map(photo => `
-      <img src="${escapeHTML(safeURL(photo.image))}" alt="${escapeHTML(photo.alt || "Photo HT Mignon")}" loading="lazy">`).join("")
+      <img src="${escapeHTML(safeURL(photo.image) || audioURL(photo.image))}" alt="${escapeHTML(photo.alt || "Photo HT Mignon")}" loading="lazy">`).join("")
       : '<div class="gallery-empty">La galerie officielle sera publiée prochainement. Revenez découvrir les prochaines images !</div>';
   }
 
