@@ -1,78 +1,91 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071426">
-<title>HT Mignon Official</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Site officiel de HT Mignon ATAHORA : musiques, clips, actualités, galerie et contacts professionnels. Artiste congolais du Nord-Ubangi, RDC.">
+  <meta name="author" content="HT Mignon ATAHORA">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HT Mignon Official | Artiste, musique et actualités">
+  <meta property="og:description" content="Entrez dans l'univers musical de HT Mignon ATAHORA. Écoutez ses titres, découvrez ses clips et suivez ses actualités.">
+  <meta property="og:url" content="https://htmignonofficiel.github.io/ht-mignon-official/">
+  <title>HT Mignon Official — Musique, clips & actualités</title>
+  <link rel="canonical" href="https://htmignonofficiel.github.io/ht-mignon-official/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="HT Mignon, accueil"><span class="brand-mark">HT</span><span class="brand-name">MIGNON<small>OFFICIAL</small></span></a>
+    <button class="menu-toggle" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">☰</button>
+    <nav id="navigation" class="navigation" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a><a href="#musique">Musique</a><a href="#videos">Vidéos</a><a href="#galerie">Galerie</a><a href="#actualites">Actualités</a><a href="#fans">Espace fans</a><a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<header class="header">
-<a href="#accueil" class="logo">HT <span>MIGNON</span></a>
-<button class="menu-btn" id="menuBtn">☰</button>
-<nav id="navigation">
-<a href="#accueil">Accueil</a>
-<a href="#musique">Musiques</a>
-<a href="#videos">Vidéos</a>
-<a href="#galerie">Galerie</a>
-<a href="#actualites">Actualités</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> ARTISTE INDÉPENDANT · RDC 🇨🇩</p>
+        <p class="hero-kicker">Bienvenue dans mon univers</p>
+        <h1>HT MIGNON<br><span>ATAHORA</span></h1>
+        <p class="hero-role">CHANTEUR <i>•</i> RAPPEUR <i>•</i> COMPOSITEUR</p>
+        <p class="hero-copy">Des rythmes, des histoires et une identité. Découvrez ma musique et suivez chaque étape de l'aventure.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#musique">▶ ÉCOUTER MES TITRES</a><a class="button button-outline" href="https://www.youtube.com/@HTMignonATAHORA" target="_blank" rel="noopener noreferrer">Voir ma chaîne YouTube ↗</a></div>
+        <div class="hero-location"><span>✦</span> Originaire du Nord-Ubangi · République démocratique du Congo</div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>HT</span><small>THE OFFICIAL<br>UNIVERSE</small></div>
+    </section>
 
-<main>
-<section class="hero" id="accueil">
-<p class="tag">ARTISTE CONGOLAIS 🇨🇩</p>
-<h1>HT MIGNON<br><span>ATAHORA</span></h1>
-<h2>CHANTEUR • RAPPEUR • COMPOSITEUR</h2>
-<p>Bienvenue dans mon univers artistique officiel.</p>
-<a href="#musique" class="btn">DÉCOUVRIR MES MUSIQUES</a>
-</section>
+    <section class="section music-section" id="musique">
+      <div class="section-heading"><div><p class="eyebrow">À ÉCOUTER</p><h2>Mon univers <span>musical</span></h2><p class="section-copy">Retrouvez les titres disponibles et écoutez-les directement ici.</p></div><span class="section-index">01 / MUSIC</span></div>
+      <div class="music-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="musicSearch" type="search" placeholder="Rechercher un titre ou un artiste…" aria-label="Rechercher une musique"></label><span id="musicCount" class="muted small"></span></div>
+      <div id="musicList" class="music-grid" aria-live="polite"><p class="muted">Chargement des musiques…</p></div>
+      <div class="now-playing" id="nowPlaying" hidden><div class="np-icon">♫</div><div class="np-info"><small>EN COURS DE LECTURE</small><strong id="npTitle">—</strong><span id="npArtist">—</span></div><div class="np-time"><span id="npElapsed">0:00</span><span id="npDuration">0:00</span></div></div>
+    </section>
 
-<section class="section" id="musique">
-<p class="tag">MON UNIVERS MUSICAL</p>
-<h2>Mes <span>musiques</span></h2>
-<div id="musicList" class="grid">
-<p>Chargement des musiques...</p>
-</div>
-</section>
+    <section class="section videos-section" id="videos">
+      <div class="section-heading"><div><p class="eyebrow">EN IMAGES</p><h2>Clips & <span>vidéos</span></h2><p class="section-copy">Les clips officiels et les nouveautés de ma chaîne.</p></div><span class="section-index">02 / VIDEO</span></div>
+      <div id="videoList" class="video-grid"></div>
+      <a class="button button-outline" href="https://www.youtube.com/@HTMignonATAHORA" target="_blank" rel="noopener noreferrer">Retrouver toutes mes vidéos sur YouTube ↗</a>
+    </section>
 
-<section class="section" id="videos">
-<p class="tag">MES RÉALISATIONS</p>
-<h2>Clips et <span>vidéos</span></h2>
-<div id="videoList" class="grid"></div>
-</section>
+    <section class="section gallery-section" id="galerie">
+      <div class="section-heading"><div><p class="eyebrow">EN COULISSES</p><h2>Galerie <span>photos</span></h2><p class="section-copy">Images, scènes et moments de l'aventure HT Mignon.</p></div><span class="section-index">03 / GALLERY</span></div>
+      <div id="galleryList" class="gallery-grid"><p class="muted">La galerie sera enrichie avec les prochaines photos officielles.</p></div>
+    </section>
 
-<section class="section" id="galerie">
-<p class="tag">MON IMAGE</p>
-<h2>Galerie <span>photos</span></h2>
-<div id="galleryList" class="grid"></div>
-</section>
+    <section class="section news-section" id="actualites">
+      <div class="section-heading"><div><p class="eyebrow">RESTEZ INFORMÉS</p><h2>Dernières <span>actualités</span></h2><p class="section-copy">Sorties, annonces et nouvelles de l'artiste.</p></div><span class="section-index">04 / NEWS</span></div>
+      <div id="newsList" class="news-grid"></div>
+    </section>
 
-<section class="section" id="actualites">
-<p class="tag">RESTONS CONNECTÉS</p>
-<h2>Mes <span>actualités</span></h2>
-<div id="newsList"></div>
-</section>
+    <section class="fan-section" id="fans">
+      <div><p class="eyebrow">LA COMMUNAUTÉ</p><h2>La famille <span>HT Mignon</span></h2><p>Une musique, une énergie, une communauté. Partagez le site avec vos proches et retrouvez toutes mes plateformes officielles.</p></div>
+      <div class="fan-actions"><button class="button button-primary" id="shareButton" type="button">Partager le site ↗</button><a class="button button-outline" href="https://www.facebook.com/HTMignon" target="_blank" rel="noopener noreferrer">Rejoindre sur Facebook</a></div>
+    </section>
 
-<section class="section contact" id="contact">
-<p class="tag">CONTACT PROFESSIONNEL</p>
-<h2>Restons en <span>contact</span></h2>
-<p>Pour les collaborations, concerts et partenariats.</p>
-<a href="https://www.youtube.com/@HTMignonATAHORA" class="btn">YouTube</a>
-<a href="https://www.facebook.com/HTMignon" class="btn">Facebook</a>
-</section>
-</main>
+    <section class="section contact-section" id="contact">
+      <div class="section-heading"><div><p class="eyebrow">BOOKING & COLLABORATIONS</p><h2>Travaillons <span>ensemble</span></h2><p class="section-copy">Pour les concerts, collaborations musicales, partenariats et demandes professionnelles.</p></div><span class="section-index">05 / CONTACT</span></div>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://wa.me/243828481079" target="_blank" rel="noopener noreferrer"><span class="contact-symbol">◉</span><span><small>WHATSAPP</small><strong>Écrire directement</strong></span><b>↗</b></a>
+        <a class="contact-card" href="mailto:moiseatahora243@gmail.com"><span class="contact-symbol">✉</span><span><small>E-MAIL</small><strong>moiseatahora243@gmail.com</strong></span><b>↗</b></a>
+        <a class="contact-card" href="https://www.youtube.com/@HTMignonATAHORA" target="_blank" rel="noopener noreferrer"><span class="contact-symbol">▶</span><span><small>YOUTUBE</small><strong>HT Mignon ATAHORA</strong></span><b>↗</b></a>
+      </div>
+      <div class="social-block"><p class="eyebrow">SUIVEZ-MOI AUSSI</p><div id="socialLinks" class="social-links"></div></div>
+    </section>
+  </main>
 
-<footer>
-<p>© 2026 HT Mignon Official</p>
-<p>Créé avec passion en RDC 🇨🇩</p>
-</footer>
-
-<script src="content.js"></script>
-<script src="app.js"></script>
+  <footer class="footer"><a class="brand footer-brand" href="#accueil"><span class="brand-mark">HT</span><span class="brand-name">MIGNON<small>OFFICIAL</small></span></a><p>Fait avec passion en République démocratique du Congo 🇨🇩</p><p>© <span id="year"></span> HT Mignon ATAHORA. Tous droits réservés.</p><a href="#accueil" class="back-top">Retour en haut ↑</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
