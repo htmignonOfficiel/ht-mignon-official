@@ -20,6 +20,24 @@ window.HTMignonContent = {
       description: "Audio officiel"
     },
     {
+      title: "MBOKA NANGA",
+      artist: "HT Mignon",
+      audio: "assets/music/mboka-nanga.mp3",
+      description: "Audio officiel"
+    },
+    {
+      title: "TACTIQUE FLOW",
+      artist: "HT Mignon",
+      audio: "assets/music/tactique-flow.mp3",
+      description: "Audio officiel"
+    },
+    {
+      title: "NAO BOULEZ BA L’AR",
+      artist: "HT Mignon feat. G BOY 47",
+      audio: "assets/music/nao-boulez-ba-lar.mp3",
+      description: "Audio officiel"
+    },
+    {
       title: "DANCE YA MAPUKA",
       artist: "HT Mignon feat. HK 75 Kussogo & Young Beriz",
       audio: "HT_Mignon_x_HK_75_Kussogo_x_Young_Beriz_Dance_ya_mapuka_audio_officiel_20250808(128k).mp3",
