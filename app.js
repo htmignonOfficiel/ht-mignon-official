@@ -1,181 +1,195 @@
-
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
-
   const data = window.HTMignonContent || {};
-
-  const musiques = Array.isArray(data.musics) ? data.musics : [];
+  const tracks = Array.isArray(data.musics) ? data.musics : [];
   const videos = Array.isArray(data.videos) ? data.videos : [];
   const photos = Array.isArray(data.photos) ? data.photos : [];
-  const actualites = Array.isArray(data.news) ? data.news : [];
+  const news = Array.isArray(data.news) ? data.news : [];
+  const $ = (id) => document.getElementById(id);
 
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function (c) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[c];
-    });
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
   }
-
-  // Préparer correctement le chemin du fichier audio.
-  function audioURL(filename) {
-    if (!filename) return "";
-
-    let name = String(filename).trim();
-
-    if (/^https?:\/\//i.test(name)) {
-      return name;
-    }
-
+  function safeURL(value) {
+    if (!value) return "";
     try {
-      name = decodeURIComponent(name);
-    } catch (error) {
-      // Conserver le nom original si le décodage échoue.
-    }
-
-    name = name.replace(/^\.\/+/, "");
-
-    return "./" + name.split("/").map(function (part) {
-      return encodeURIComponent(part);
-    }).join("/");
+      const url = new URL(value, window.location.href);
+      return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+    } catch (_) { return ""; }
+  }
+  function audioURL(value) {
+    if (!value) return "";
+    if (/^https?:\/\//i.test(value)) return safeURL(value);
+    return "./" + String(value).split("/").map(part => encodeURIComponent(part)).join("/");
+  }
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return mins + ":" + String(secs).padStart(2, "0");
+  }
+  function showToast(message) {
+    const toast = $("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    window.clearTimeout(showToast.timer);
+    showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  // Menu mobile
-  const menuBtn = document.getElementById("menuBtn");
-  const navigation = document.getElementById("navigation");
-
+  // Menu accessible sur téléphone.
+  const menuBtn = $("menuBtn");
+  const navigation = $("navigation");
   if (menuBtn && navigation) {
-    menuBtn.addEventListener("click", function () {
-      navigation.classList.toggle("active");
+    menuBtn.addEventListener("click", () => {
+      const opened = navigation.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(opened));
+      menuBtn.setAttribute("aria-label", opened ? "Fermer le menu" : "Ouvrir le menu");
+      menuBtn.textContent = opened ? "×" : "☰";
     });
-
-    navigation.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navigation.classList.remove("active");
-      });
-    });
+    navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Ouvrir le menu");
+      menuBtn.textContent = "☰";
+    }));
   }
 
-  // Musiques
-  const musicList = document.getElementById("musicList");
+  // Bibliothèque musicale, recherche, téléchargement et minutage réel du lecteur.
+  const musicList = $("musicList");
+  const musicSearch = $("musicSearch");
+  const musicCount = $("musicCount");
+  const nowPlaying = $("nowPlaying");
+  let activeAudio = null;
+  function renderMusic(query = "") {
+    if (!musicList) return;
+    const term = query.trim().toLocaleLowerCase("fr");
+    const filtered = tracks.filter(track =>
+      [track.title, track.artist, track.description].join(" ").toLocaleLowerCase("fr").includes(term)
+    );
+    if (musicCount) musicCount.textContent = filtered.length + " titre(s)";
+    musicList.innerHTML = filtered.length ? filtered.map((track) => {
+      const src = audioURL(track.audio);
+      const title = escapeHTML(track.title || "Titre sans nom");
+      const artist = escapeHTML(track.artist || "HT Mignon");
+      const description = escapeHTML(track.description || "");
+      return `<article class="music-card">
+        <div class="music-art" aria-hidden="true">♫</div>
+        <h3>${title}</h3><p class="artist">${artist}</p>
+        <p class="description">${description}</p>
+        ${src ? `<audio class="audio-player" controls preload="metadata" src="${escapeHTML(src)}" aria-label="Écouter ${title}"></audio>
+          <div class="track-meta"><span class="duration">Durée : chargement…</span><span class="elapsed">Écoulé : 0:00</span></div>
+          <div class="track-actions"><a class="mini-button" href="${escapeHTML(src)}" download>Télécharger ↓</a><button class="mini-button share-track" type="button" data-title="${title}">Partager ↗</button></div>
+          <p class="audio-status" aria-live="polite"></p>`
+        : `<p class="audio-status">Audio original à ajouter pour activer l'écoute.</p>`}
+      </article>`;
+    }).join("") : '<p class="muted">Aucun titre ne correspond à votre recherche.</p>';
 
-  if (musicList) {
-    musicList.innerHTML = musiques.length
-      ? musiques.map(function (music) {
-          const src = audioURL(music.audio);
-
-          return `
-            <article class="item">
-              ${music.cover
-                ? `<img class="cover" src="${escapeHTML(music.cover)}"
-                    alt="${escapeHTML(music.title)}" loading="lazy">`
-                : `<div class="cover">🎵</div>`}
-
-              <h3>${escapeHTML(music.title || "Titre sans nom")}</h3>
-              <p>${escapeHTML(music.artist || "HT Mignon")}</p>
-              <p>${escapeHTML(music.description || "")}</p>
-
-              ${src
-                ? `<audio controls preload="metadata"
-                    class="audio-player" style="width:100%">
-                    <source src="${escapeHTML(src)}" type="audio/mpeg">
-                    Votre navigateur ne peut pas lire ce fichier audio.
-                   </audio>
-                   <p class="audio-status" aria-live="polite"></p>`
-                : `<p class="audio-status">Fichier audio à ajouter.</p>`}
-            </article>
-          `;
-        }).join("")
-      : "<p>Aucune musique disponible.</p>";
-
-    musicList.querySelectorAll("audio").forEach(function (player) {
-      player.addEventListener("error", function () {
-        const status = player.parentElement.querySelector(".audio-status");
-
-        if (status) {
-          status.textContent =
-            "Fichier introuvable : vérifiez le nom exact du MP3 sur GitHub.";
+    musicList.querySelectorAll("audio").forEach(player => {
+      const card = player.closest(".music-card");
+      const duration = card.querySelector(".duration");
+      const elapsed = card.querySelector(".elapsed");
+      const status = card.querySelector(".audio-status");
+      player.addEventListener("loadedmetadata", () => {
+        duration.textContent = "Durée : " + formatTime(player.duration);
+      });
+      player.addEventListener("timeupdate", () => {
+        elapsed.textContent = "Écoulé : " + formatTime(player.currentTime);
+        if (activeAudio === player) {
+          $("npElapsed").textContent = formatTime(player.currentTime);
+          $("npDuration").textContent = formatTime(player.duration);
         }
       });
-
-      player.addEventListener("playing", function () {
-        const status = player.parentElement.querySelector(".audio-status");
-        if (status) status.textContent = "";
+      player.addEventListener("play", () => {
+        musicList.querySelectorAll("audio").forEach(other => { if (other !== player) other.pause(); });
+        activeAudio = player;
+        nowPlaying.hidden = false;
+        $("npTitle").textContent = card.querySelector("h3").textContent;
+        $("npArtist").textContent = card.querySelector(".artist").textContent;
+        $("npElapsed").textContent = formatTime(player.currentTime);
+        $("npDuration").textContent = formatTime(player.duration);
+      });
+      player.addEventListener("error", () => {
+        status.textContent = "Lecture impossible : ce fichier doit être vérifié ou remplacé.";
+        duration.textContent = "Durée : indisponible";
+      });
+      player.addEventListener("ended", () => {
+        if (activeAudio === player) nowPlaying.hidden = true;
+      });
+      card.querySelector(".share-track")?.addEventListener("click", async () => {
+        const shareData = { title: card.querySelector("h3").textContent, text: "Écoutez ce titre de HT Mignon", url: window.location.href.split("#")[0] + "#musique" };
+        try {
+          if (navigator.share) await navigator.share(shareData);
+          else if (navigator.clipboard) { await navigator.clipboard.writeText(shareData.url); showToast("Lien de la musique copié."); }
+          else showToast("Copiez l'adresse du site pour partager.");
+        } catch (_) { /* L'utilisateur a annulé le partage. */ }
       });
     });
   }
+  renderMusic();
+  musicSearch?.addEventListener("input", event => renderMusic(event.target.value));
 
-  // Vidéos
-  const videoList = document.getElementById("videoList");
-
+  // Les vidéos sont intégrées uniquement lorsqu'un véritable identifiant YouTube est fourni.
+  const videoList = $("videoList");
   if (videoList) {
-    videoList.innerHTML = videos.length
-      ? videos.map(function (video) {
-          const id = String(video.youtubeId || "");
-          const validId = /^[a-zA-Z0-9_-]{11}$/.test(id);
-
-          return `
-            <article class="item">
-              <h3>${escapeHTML(video.title)}</h3>
-              <p>${escapeHTML(video.description || "")}</p>
-              ${validId
-                ? `<iframe width="100%" height="220"
-                    src="https://www.youtube-nocookie.com/embed/${id}"
-                    title="${escapeHTML(video.title)}"
-                    loading="lazy" allowfullscreen></iframe>`
-                : `<p>Vidéo bientôt disponible.</p>`}
-            </article>
-          `;
-        }).join("")
-      : "<p>Aucun clip disponible.</p>";
+    const available = videos.filter(video => /^[a-zA-Z0-9_-]{11}$/.test(String(video.youtubeId || "")));
+    videoList.innerHTML = available.length ? available.map(video => `
+      <article class="video-card">
+        <iframe width="100%" height="210" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.youtubeId)}" title="${escapeHTML(video.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <h3>${escapeHTML(video.title)}</h3><p>${escapeHTML(video.description || "")}</p>
+      </article>`).join("") : `<article class="video-card"><div class="video-placeholder"><span>▶</span></div><h3>Retrouvez mes clips officiels</h3><p>Les vidéos seront intégrées ici au fur et à mesure. En attendant, retrouvez-les sur ma chaîne YouTube.</p></article>`;
   }
 
-  // Galerie
-  const galleryList = document.getElementById("galleryList");
-
+  // Galerie avec validation des URL d'images.
+  const galleryList = $("galleryList");
   if (galleryList) {
-    galleryList.innerHTML = photos.length
-      ? photos.map(function (photo) {
-          const url = typeof photo === "string" ? photo : photo.image;
-
-          return url
-            ? `<article class="item">
-                <img class="cover" src="${escapeHTML(url)}"
-                alt="Photo HT Mignon" loading="lazy">
-               </article>`
-            : "";
-        }).join("")
-      : "<p>Mes photos seront bientôt disponibles.</p>";
+    const validPhotos = photos.map(photo => typeof photo === "string" ? { image: photo, alt: "HT Mignon" } : photo)
+      .filter(photo => safeURL(photo.image));
+    galleryList.innerHTML = validPhotos.length ? validPhotos.map(photo => `
+      <img src="${escapeHTML(safeURL(photo.image))}" alt="${escapeHTML(photo.alt || "Photo HT Mignon")}" loading="lazy">`).join("")
+      : '<div class="gallery-empty">La galerie officielle sera publiée prochainement. Revenez découvrir les prochaines images !</div>';
   }
 
-  // Actualités
-  const newsList = document.getElementById("newsList");
-
+  // Actualités et dates formatées en français.
+  const newsList = $("newsList");
   if (newsList) {
-    newsList.innerHTML = actualites.length
-      ? actualites.map(function (news) {
-          return `
-            <article class="item">
-              ${news.image
-                ? `<img class="cover" src="${escapeHTML(news.image)}"
-                    alt="${escapeHTML(news.title)}" loading="lazy">`
-                : ""}
-              <h3>${escapeHTML(news.title)}</h3>
-              <p>${escapeHTML(news.date || "")}</p>
-              <p>${escapeHTML(news.description || "")}</p>
-            </article>
-          `;
-        }).join("")
-      : "<p>Aucune actualité disponible.</p>";
+    newsList.innerHTML = news.length ? news.map(item => {
+      const date = item.date && !Number.isNaN(Date.parse(item.date))
+        ? new Intl.DateTimeFormat("fr-FR", { day:"numeric", month:"long", year:"numeric" }).format(new Date(item.date + "T12:00:00"))
+        : "";
+      return `<article class="news-card"><time>${escapeHTML(date)}</time><h3>${escapeHTML(item.title || "Actualité HT Mignon")}</h3><p>${escapeHTML(item.description || "")}</p></article>`;
+    }).join("") : '<div class="gallery-empty">Les prochaines actualités seront publiées ici.</div>';
   }
 
-  console.log("HT Mignon Official chargé.");
-  console.log("Chansons :", musiques.length);
-  console.log("Vidéos :", videos.length);
-  console.log("Photos :", photos.length);
-  console.log("Actualités :", actualites.length);
+  // Liens sociaux officiels communiqués par l'artiste.
+  const socials = [
+    ["Facebook · HT Mignon", "https://www.facebook.com/HTMignon"],
+    ["Facebook · HTmignon243", "https://www.facebook.com/HTmignon243"],
+    ["Facebook · Page", "https://www.facebook.com/profile.php?id=61594809815158"],
+    ["Facebook · Profil", "https://www.facebook.com/profile.php?id=100082989048852"],
+    ["TikTok · @art_ht_mignon", "https://www.tiktok.com/@art_ht_mignon"],
+    ["TikTok · @htmignonofficiel", "https://www.tiktok.com/@htmignonofficiel"],
+    ["YouTube", "https://www.youtube.com/@HTMignonATAHORA"]
+  ];
+  const socialLinks = $("socialLinks");
+  if (socialLinks) socialLinks.innerHTML = socials.map(([label, url]) =>
+    `<a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`).join("");
+
+  $("shareButton")?.addEventListener("click", async () => {
+    const shareData = { title: "HT Mignon Official", text: "Découvrez l'univers musical de HT Mignon ATAHORA.", url: window.location.href };
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else if (navigator.clipboard) { await navigator.clipboard.writeText(shareData.url); showToast("Lien du site copié."); }
+      else showToast("Partagez : " + shareData.url);
+    } catch (_) { /* Partage annulé. */ }
+  });
+  $("year").textContent = new Date().getFullYear();
+
+  // Enregistrement du service worker pour la base PWA.
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("PWA non activée :", error)));
+  }
+  console.info("HT Mignon Official initialisé.");
 });
