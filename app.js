@@ -138,8 +138,13 @@ document.addEventListener("DOMContentLoaded", function () {
         $("npElapsed").textContent = formatTime(player.currentTime);
         $("npRemaining").textContent = "−" + formatTime(Math.max(0, player.duration - player.currentTime));
       });
+      player.addEventListener("canplay", () => {
+        status.textContent = "Fichier audio prêt à être écouté.";
+      });
       player.addEventListener("error", () => {
-        status.textContent = "Lecture impossible : ce fichier doit être vérifié ou remplacé.";
+        const code = player.error ? player.error.code : 0;
+        const details = code === 4 ? "format ou adresse du fichier non reconnu" : "fichier absent ou illisible";
+        status.textContent = "Lecture impossible : " + details + ". Le MP3 original doit être vérifié.";
         duration.textContent = "Durée : indisponible";
       });
       player.addEventListener("ended", () => {
