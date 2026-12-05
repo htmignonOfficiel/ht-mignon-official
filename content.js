@@ -1,6 +1,5 @@
 window.HTMignonContent = {
-  // Seuls les fichiers audio réellement présents et complets dans le dépôt sont activés.
-  // Ajoutez les prochains MP3 dans assets/music/ puis indiquez leur chemin ici.
+  // Titres audio déjà présents dans le dépôt.
   musics: [
     {
       title: "YOKA FLOW",
@@ -27,15 +26,21 @@ window.HTMignonContent = {
       description: "Collaboration musicale"
     }
   ],
-  // Ajoutez un identifiant de vidéo YouTube de 11 caractères pour intégrer un clip.
-  videos: [],
-  // Exemple : { image: "assets/images/photo-01.jpg", alt: "HT Mignon en séance photo" }
+  // Clips YouTube communiqués par l'artiste, dans l'ordre des affiches envoyées.
+  videos: [
+    { title: "DANCE YA MAPUKA", youtubeId: "JP0zVOrzpVI", description: "HT Mignon feat. HK-75 Kussogo & Young Beriz" },
+    { title: "TACTIQUE FLOW", youtubeId: "ktFKAUZwE8E", description: "Clip officiel de HT Mignon" },
+    { title: "NAO BOULEZ BA L’AR", youtubeId: "LGMFlHFwIeU", description: "HT Mignon feat. G BOY 47" },
+    { title: "J’SUIS DIPLÔMÉ", youtubeId: "LFLAcLjgm44", description: "Clip officiel de HT Mignon" },
+    { title: "ESPOIR — SHORT", youtubeId: "OUXQ2z9Njmg", description: "Extrait vidéo officiel de HT Mignon" }
+  ],
+  // Les affiches et photos seront affichées après leur ajout dans assets/covers/.
   photos: [],
   news: [
     {
-      title: "Bienvenue sur HT Mignon Official",
+      title: "Nouveaux clips disponibles",
       date: "2026-12-05",
-      description: "La plateforme officielle de HT Mignon ATAHORA rassemble désormais ses musiques, ses actualités et ses liens professionnels. Merci de faire partie de l'aventure."
+      description: "Retrouvez les clips de DANCE YA MAPUKA, TACTIQUE FLOW, NAO BOULEZ BA L’AR, J’SUIS DIPLÔMÉ et ESPOIR dans la rubrique Vidéos."
     }
   ]
 };
