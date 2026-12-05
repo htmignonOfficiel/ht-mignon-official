@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <h3>${title}</h3><p class="artist">${artist}</p>
         <p class="description">${description}</p>
         ${src ? `<audio class="audio-player" controls preload="metadata" src="${escapeHTML(src)}" aria-label="Écouter ${title}"></audio>
-          <div class="track-meta"><span class="duration">Durée : chargement…</span><span class="elapsed">Écoulé : 0:00</span></div>
+          <div class="track-meta"><span class="duration">Durée : chargement…</span><span class="remaining">Restant : --:--</span></div>
           <div class="track-actions"><a class="mini-button" href="${escapeHTML(src)}" download>Télécharger ↓</a><button class="mini-button share-track" type="button" data-title="${title}">Partager ↗</button></div>
           <p class="audio-status" aria-live="polite"></p>`
         : `<p class="audio-status">Audio original à ajouter pour activer l'écoute.</p>`}
@@ -90,16 +90,16 @@ document.addEventListener("DOMContentLoaded", function () {
     musicList.querySelectorAll("audio").forEach(player => {
       const card = player.closest(".music-card");
       const duration = card.querySelector(".duration");
-      const elapsed = card.querySelector(".elapsed");
+      const remaining = card.querySelector(".remaining");
       const status = card.querySelector(".audio-status");
       player.addEventListener("loadedmetadata", () => {
         duration.textContent = "Durée : " + formatTime(player.duration);
       });
       player.addEventListener("timeupdate", () => {
-        elapsed.textContent = "Écoulé : " + formatTime(player.currentTime);
+        remaining.textContent = "Restant : " + formatTime(Math.max(0, player.duration - player.currentTime));
         if (activeAudio === player) {
           $("npElapsed").textContent = formatTime(player.currentTime);
-          $("npDuration").textContent = formatTime(player.duration);
+          $("npRemaining").textContent = "−" + formatTime(Math.max(0, player.duration - player.currentTime));
         }
       });
       player.addEventListener("play", () => {
@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
         $("npTitle").textContent = card.querySelector("h3").textContent;
         $("npArtist").textContent = card.querySelector(".artist").textContent;
         $("npElapsed").textContent = formatTime(player.currentTime);
-        $("npDuration").textContent = formatTime(player.duration);
+        $("npRemaining").textContent = "−" + formatTime(Math.max(0, player.duration - player.currentTime));
       });
       player.addEventListener("error", () => {
         status.textContent = "Lecture impossible : ce fichier doit être vérifié ou remplacé.";
