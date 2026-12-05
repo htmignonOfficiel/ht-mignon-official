@@ -60,6 +60,6 @@ Le site est statique et hébergé avec GitHub Pages. Les modifications poussées
 
 L'espace fans actuel permet le partage du site et l'accès aux réseaux. Il ne stocke pas de commentaires publics ni de comptes utilisateurs : cela nécessiterait un service backend et une politique de confidentialité.
 
-Les fichiers audio de 2 octets présents dans l'ancien dépôt ne sont pas des MP3 exploitables et ne sont volontairement pas référencés dans le lecteur. Les quatre titres de taille normale sont les seuls activés actuellement. Ajoutez les vrais fichiers manquants pour compléter le catalogue.
+Les fichiers audio de 2 octets présents dans le dépôt ne sont pas des MP3 exploitables. Le lecteur active uniquement les quatre fichiers MP3 valides actuellement présents : YOKA FLOW, ZALA PRÊT, JE SUIS DIPLÔMÉ et DANCE YA MAPUKA. MBOKA NANGA, TACTIQUE FLOW et NAO BOULEZ BA L’AR restent affichés sans bouton de lecture jusqu'à l'ajout de leurs vrais fichiers MP3 dans `assets/music/`.
 
 Les compteurs de lecture affichent la durée et le temps écoulé du lecteur local ; aucun nombre de vues fictif n'est affiché.
