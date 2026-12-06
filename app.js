@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <p class="description">${description}</p>
         ${src ? `<audio class="audio-player" controls preload="metadata" src="${escapeHTML(src)}" aria-label="Écouter ${title}"></audio>
           <div class="track-meta"><span class="duration">Durée : chargement…</span><span class="remaining">Restant : --:--</span></div>
-          <div class="track-actions"><a class="mini-button" href="${escapeHTML(src)}" download>Télécharger ↓</a><button class="mini-button share-track" type="button" data-title="${title}">Partager ↗</button></div>
+          <div class="track-actions"><a class="mini-button download-track" href="${escapeHTML(src)}" download="${title}.mp3">Télécharger ↓</a><button class="mini-button offline-track" type="button" data-audio="${escapeHTML(src)}" data-title="${title}">Garder hors ligne</button><button class="mini-button share-track" type="button" data-title="${title}">Partager ↗</button></div>
           <p class="audio-status" aria-live="polite"></p>`
         : `<p class="audio-status">Audio original à ajouter pour activer l'écoute.</p>`}
       </article>`;
@@ -162,6 +162,76 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   renderMusic();
   musicSearch?.addEventListener("input", event => renderMusic(event.target.value));
+
+
+  // Enregistrer un titre sur le téléphone pour l'écoute hors connexion.
+  musicList?.addEventListener("click", async (event) => {
+    const button = event.target.closest(".offline-track");
+    if (!button) return;
+    const audioUrl = button.dataset.audio;
+    const title = button.dataset.title || "ce titre";
+    if (!("caches" in window)) {
+      showToast("Le stockage hors ligne n'est pas disponible sur ce navigateur.");
+      return;
+    }
+    if (!window.confirm("Autoriser l'enregistrement de « " + title + " » sur cet appareil pour l'écouter hors connexion ?")) return;
+    const oldLabel = button.textContent;
+    button.disabled = true;
+    button.textContent = "Enregistrement…";
+    try {
+      const cache = await caches.open("ht-mignon-audio-v4");
+      const existing = await cache.match(audioUrl);
+      if (!existing) {
+        const response = await fetch(audioUrl, { cache: "no-store" });
+        const type = response.headers.get("content-type") || "";
+        if (!response.ok || response.status !== 200 || type.includes("text/html")) {
+          throw new Error("Le fichier audio n'est pas disponible.");
+        }
+        await cache.put(audioUrl, response.clone());
+      }
+      button.textContent = "Disponible hors ligne ✓";
+      const status = button.closest(".music-card")?.querySelector(".audio-status");
+      if (status) status.textContent = "Ce titre est enregistré sur cet appareil et pourra être écouté sans Internet.";
+      showToast("Titre enregistré pour l'écoute hors connexion.");
+    } catch (error) {
+      button.textContent = oldLabel;
+      showToast("Échec de l'enregistrement : vérifie ta connexion Internet.");
+      console.warn("Cache audio impossible :", error);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  // Demander l'accord avant de lancer un téléchargement ou d'ouvrir un site externe.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    if (link.hasAttribute("download")) {
+      const fileName = link.getAttribute("download") || "ce fichier";
+      if (!window.confirm("Autoriser le téléchargement de « " + fileName + " » sur cet appareil ?")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      return;
+    }
+    const rawHref = link.getAttribute("href") || "";
+    if (rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
+      if (!window.confirm("Autoriser l'ouverture de cette application externe ?")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      return;
+    }
+    try {
+      const target = new URL(link.href, window.location.href);
+      if ((target.protocol === "https:" || target.protocol === "http:") && target.origin !== window.location.origin) {
+        if (!window.confirm("Tu vas ouvrir un site ou une chaîne externe : " + target.hostname + ". Continuer ?")) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }
+    } catch (_) {}
+  }, true);
 
   // Les vidéos sont intégrées uniquement lorsqu'un véritable identifiant YouTube est fourni.
   const videoList = $("videoList");
@@ -221,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Enregistrement du service worker pour la base PWA.
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("PWA non activée :", error)));
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(registration => registration.update()).catch(error => console.warn("PWA non activée :", error)));
   }
   console.info("HT Mignon Official initialisé.");
 });
