@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HT Mignon H2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HT Mignon Official">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#12345f"/>
-      <stop offset="0.58" stop-color="#071426"/>
+      <stop offset="0" stop-color="#123f70"/>
+      <stop offset=".58" stop-color="#071426"/>
       <stop offset="1" stop-color="#020914"/>
     </linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
@@ -12,8 +12,7 @@
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="url(#gold)" stroke-width="12"/>
-  <text x="256" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="238" font-weight="800" letter-spacing="-16">
-    <tspan fill="#f7f9fc">H</tspan><tspan fill="url(#gold)">2</tspan>
-  </text>
+  <path d="M112 145v222M112 256h142M254 145v222" fill="none" stroke="#f7f9fc" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M296 145h116M354 145v222" fill="none" stroke="url(#gold)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M104 420h304" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
 </svg>
