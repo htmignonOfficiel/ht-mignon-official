@@ -38,7 +38,7 @@ async function answerAudioRequest(request, url) {
 async function makeRangeResponse(response, rangeHeader) {
   const buffer = await response.arrayBuffer();
   const size = buffer.byteLength;
-  const match = /^bytes=(\\d*)-(\\d*)$/i.exec(rangeHeader || "");
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader || "");
   if (!match || !size) return new Response(buffer, { status: 200, headers: response.headers });
 
   let start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
@@ -64,7 +64,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (/\\.mp3$/i.test(url.pathname)) {
+  if (/\.mp3$/i.test(url.pathname)) {
     event.respondWith(answerAudioRequest(request, url));
     return;
   }
