@@ -20,7 +20,10 @@ window.HTMignonContent = {
     { title: "J’SUIS DIPLÔMÉ", youtubeId: "LFLAcLjgm44", description: "Clip officiel de HT Mignon" },
     { title: "ESPOIR — SHORT", youtubeId: "OUXQ2z9Njmg", description: "Extrait vidéo officiel de HT Mignon" }
   ],
-  photos: [],
+  photos: [
+    { image: "assets/music/images/dance-ya-mapuka.jpg", alt: "Affiche officielle DANCE YA MAPUKA — HT Mignon feat. HK-75 Kussogo & Young Beriz" },
+    { image: "assets/music/images/nao-boulez-ba-lar.jpg", alt: "Affiche officielle NAO BOULEZ BA L’AR — HT Mignon feat. G BOY 47" }
+  ],
   news: [
     { title: "Nouveaux audios disponibles", date: "2026-12-07", description: "Découvrez les nouveaux titres de HT Mignon, les collaborations et les deux versions de NAO BOULEZ BA L’AR avec G BOY 47." }
   ]
