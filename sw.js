@@ -1,8 +1,9 @@
-const CACHE_NAME = "ht-mignon-v10";
+const CACHE_NAME = "ht-mignon-v11";
 const AUDIO_CACHE_NAME = "ht-mignon-audio-v4";
 const APP_SHELL = [
   "./", "./index.html", "./style.css", "./app.js", "./content.js",
   "./manifest.webmanifest", "./icon.svg",
+  "./content.js?v=11", "./app.js?v=11",
   "./assets/music/images/dance-ya-mapuka.jpg",
   "./assets/music/images/nao-boulez-ba-lar.jpg"
 ];
