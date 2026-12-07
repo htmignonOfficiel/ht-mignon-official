@@ -1,4 +1,4 @@
-const CACHE_NAME = "ht-mignon-v5";
+const CACHE_NAME = "ht-mignon-v6";
 const AUDIO_CACHE_NAME = "ht-mignon-audio-v4";
 const APP_SHELL = [
   "./", "./index.html", "./style.css", "./app.js", "./content.js",
