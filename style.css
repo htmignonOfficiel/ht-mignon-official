@@ -29,3 +29,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .offline-track{cursor:pointer}
 .offline-track:disabled{opacity:.65;cursor:wait}
 .download-track{cursor:pointer}
+
+
+/* Présentation des styles et messages musicaux */
+.music-motivation{display:flex;gap:15px;align-items:flex-start;margin:0 0 28px;padding:20px 22px;border:1px solid rgba(229,185,92,.45);border-radius:16px;background:linear-gradient(115deg,rgba(8,123,255,.18),rgba(229,185,92,.08));box-shadow:0 12px 32px rgba(0,0,0,.15)}
+.motivation-icon{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(229,185,92,.16);color:var(--gold);font-size:23px}
+.music-motivation strong{display:block;color:#fff;font-family:"Space Grotesk";font-size:15px;line-height:1.45}
+.music-motivation p{margin-top:7px;color:#b9cbe0;font-size:12px;line-height:1.7}
+.genre-tag,.version-tag{display:inline-flex;align-items:center;margin-top:8px;margin-right:5px;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.2px}
+.genre-tag{color:#8ddcff;background:rgba(22,185,255,.1);border:1px solid rgba(22,185,255,.24)}
+.version-tag{color:#f1ca76;background:rgba(229,185,92,.1);border:1px solid rgba(229,185,92,.28)}
+@media(max-width:680px){.music-motivation{padding:16px;gap:11px}.music-motivation strong{font-size:13px}.music-motivation p{font-size:11px}}
