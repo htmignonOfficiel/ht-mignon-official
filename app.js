@@ -90,19 +90,33 @@ document.addEventListener("DOMContentLoaded", function () {
   const musicCount = $("musicCount");
   const nowPlaying = $("nowPlaying");
   let activeAudio = null;
+  const FAVORITES_KEY = "htmignon-favorites-v1";
+  const RECENT_KEY = "htmignon-recent-v1";
+  let libraryMode = "all";
+  function readStoredArray(key) { try { const value=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(value)?value:[]; } catch (_) { return []; } }
+  let favorites=readStoredArray(FAVORITES_KEY).filter(i=>Number.isInteger(i)&&i>=0&&i<tracks.length);
+  let recentTracks=readStoredArray(RECENT_KEY).filter(i=>Number.isInteger(i)&&i>=0&&i<tracks.length);
+  function saveFavorites(){ try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites));}catch(_){} if($("favoriteCount")) $("favoriteCount").textContent=String(favorites.length); }
+  function saveRecent(index){ recentTracks=[index,...recentTracks.filter(item=>item!==index)].slice(0,20); try{localStorage.setItem(RECENT_KEY,JSON.stringify(recentTracks));}catch(_){} }
+  function setLibraryMode(mode){ libraryMode=mode; [["showAllTracks","all"],["showFavoriteTracks","favorites"],["showRecentTracks","recent"]].forEach(([id,value])=>$(id)?.classList.toggle("active",mode===value)); renderMusic(musicSearch?.value||""); }
   function renderMusic(query = "") {
     if (!musicList) return;
     const term = query.trim().toLocaleLowerCase("fr");
-    const filtered = tracks.filter(track =>
-      [track.title, track.artist, track.description].join(" ").toLocaleLowerCase("fr").includes(term)
+    let filtered=tracks.map((track,index)=>({track,index})).filter(({track,index})=>
+      [track.title,track.artist,track.description,track.style,track.version].join(" ").toLocaleLowerCase("fr").includes(term) &&
+      (libraryMode!=="favorites"||favorites.includes(index)) &&
+      (libraryMode!=="recent"||recentTracks.includes(index))
     );
+    if(libraryMode==="recent") filtered.sort((x,y)=>recentTracks.indexOf(x.index)-recentTracks.indexOf(y.index));
     if (musicCount) musicCount.textContent = filtered.length + " titre(s)";
-    musicList.innerHTML = filtered.length ? filtered.map((track) => {
+    saveFavorites();
+    musicList.innerHTML = filtered.length ? filtered.map(({track,index}) => {
       const src = audioURL(track.audio);
       const title = escapeHTML(track.title || "Titre sans nom");
       const artist = escapeHTML(track.artist || "HT Mignon");
       const description = escapeHTML(track.description || "");
       return `<article class="music-card">
+        <button class="favorite-track ${favorites.includes(index) ? "is-favorite" : ""}" type="button" data-track-index="${index}" aria-label="${favorites.includes(index) ? "Retirer des favoris" : "Ajouter aux favoris"}" aria-pressed="${favorites.includes(index)}">${favorites.includes(index) ? "♥" : "♡"}</button>
         <div class="music-art" aria-hidden="true">♫</div>
         <h3>${title}</h3><p class="artist">${artist}</p>
         ${track.version ? `<span class="version-tag">${escapeHTML(track.version)}</span>` : ""}
@@ -132,6 +146,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
       player.addEventListener("play", () => {
+        const trackIndex=tracks.findIndex(item=>item.audio&&audioURL(item.audio)===player.currentSrc);
+        if(trackIndex>=0) saveRecent(trackIndex);
         musicList.querySelectorAll("audio").forEach(other => { if (other !== player) other.pause(); });
         activeAudio = player;
         nowPlaying.hidden = false;
@@ -163,7 +179,23 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   renderMusic();
-  musicSearch?.addEventListener("input", event => renderMusic(event.target.value));
+  $("showAllTracks")?.addEventListener("click",()=>setLibraryMode("all"));
+  $("showFavoriteTracks")?.addEventListener("click",()=>setLibraryMode("favorites"));
+  $("showRecentTracks")?.addEventListener("click",()=>setLibraryMode("recent"));
+  $("shuffleTracks")?.addEventListener("click",()=>{
+    setLibraryMode("all");
+    const candidates=[...musicList.querySelectorAll("audio")];
+    if(!candidates.length){showToast("Aucun morceau disponible.");return;}
+    const player=candidates[Math.floor(Math.random()*candidates.length)];
+    player.play().then(()=>player.scrollIntoView({behavior:"smooth",block:"center"})).catch(()=>showToast("Appuie sur Lecture pour démarrer."));
+  });
+  musicList?.addEventListener("click",event=>{
+    const button=event.target.closest(".favorite-track"); if(!button)return;
+    const index=Number(button.dataset.trackIndex); if(!Number.isInteger(index)||!tracks[index])return;
+    favorites=favorites.includes(index)?favorites.filter(item=>item!==index):[...favorites,index];
+    saveFavorites(); showToast(favorites.includes(index)?"Ajouté à tes favoris ♥":"Retiré de tes favoris."); renderMusic(musicSearch?.value||"");
+  });
+  musicSearch?.addEventListener("input",event=>renderMusic(event.target.value));
 
 
   // Enregistrer un titre sur le téléphone pour l'écoute hors connexion.
