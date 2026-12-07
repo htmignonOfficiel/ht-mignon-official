@@ -20,15 +20,7 @@ window.HTMignonContent = {
     { title: "J’SUIS DIPLÔMÉ", youtubeId: "LFLAcLjgm44", description: "Clip officiel de HT Mignon" },
     { title: "ESPOIR — SHORT", youtubeId: "OUXQ2z9Njmg", description: "Extrait vidéo officiel de HT Mignon" }
   ],
-  photos: [
-    { image: "assets/covers/dance-ya-mapuka.jpeg", alt: "Affiche officielle DANCE YA MAPUKA" },
-    { image: "assets/covers/tactique-flow.webp", alt: "Affiche officielle TACTIQUE FLOW" },
-    { image: "assets/covers/nao-boulez-ba-lar-1.webp", alt: "Affiche officielle NAO BOULEZ BA L’AR" },
-    { image: "assets/covers/je-suis-diplome.jpeg", alt: "Affiche officielle J’suis diplômé" },
-    { image: "assets/covers/espoir.webp", alt: "Affiche officielle ESPOIR" },
-    { image: "assets/covers/nao-boulez-ba-lar-2.jpeg", alt: "Deuxième affiche NAO BOULEZ BA L’AR" },
-    { image: "assets/covers/zala-pret.webp", alt: "Affiche officielle ZALA PRET" }
-  ],
+  photos: [],
   news: [
     { title: "Nouveaux audios disponibles", date: "2026-12-07", description: "Découvrez les nouveaux titres de HT Mignon, les collaborations et les deux versions de NAO BOULEZ BA L’AR avec G BOY 47." }
   ]
