@@ -1,8 +1,10 @@
-const CACHE_NAME = "ht-mignon-v9";
+const CACHE_NAME = "ht-mignon-v10";
 const AUDIO_CACHE_NAME = "ht-mignon-audio-v4";
 const APP_SHELL = [
   "./", "./index.html", "./style.css", "./app.js", "./content.js",
-  "./manifest.webmanifest", "./icon.svg"
+  "./manifest.webmanifest", "./icon.svg",
+  "./assets/music/images/dance-ya-mapuka.jpg",
+  "./assets/music/images/nao-boulez-ba-lar.jpg"
 ];
 
 self.addEventListener("install", event => {
