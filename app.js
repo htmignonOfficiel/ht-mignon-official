@@ -93,6 +93,24 @@ document.addEventListener("DOMContentLoaded", function () {
   const FAVORITES_KEY = "htmignon-favorites-v1";
   const RECENT_KEY = "htmignon-recent-v1";
   let libraryMode = "all";
+  const PLAYLISTS_KEY = "htmignon-playlists-v1";
+  const defaultPlaylists = [
+    {id:"motivation",name:"Motivation",tracks:tracks.map((t,i)=>/diplômé|espoir/i.test(t.title||"")?i:-1).filter(i=>i>=0)},
+    {id:"ambiance",name:"Ambiance & danse",tracks:tracks.map((t,i)=>/dance|mapuka|kussogo/i.test(t.title||"")?i:-1).filter(i=>i>=0)},
+    {id:"afro-rap",name:"Afrobeat & Rap",tracks:tracks.map((t,i)=>/afro|rap|flow|mboka|nao/i.test((t.style||"")+" "+(t.title||""))?i:-1).filter(i=>i>=0)}
+  ];
+  function readPlaylists(){
+    try { const saved=JSON.parse(localStorage.getItem(PLAYLISTS_KEY)||"null"); if(Array.isArray(saved)) return saved; } catch(_){}
+    try { localStorage.setItem(PLAYLISTS_KEY,JSON.stringify(defaultPlaylists)); } catch(_){}
+    return defaultPlaylists.map(p=>({...p,tracks:[...p.tracks]}));
+  }
+  let playlists=readPlaylists();
+  let activePlaylistId=null;
+  function savePlaylists(){try{localStorage.setItem(PLAYLISTS_KEY,JSON.stringify(playlists));}catch(_){}}
+  function renderPlaylists(){
+    const host=$("playlistCollection"); if(!host)return;
+    host.innerHTML=playlists.map(p=>`<div class="playlist-chip-wrap"><button type="button" class="playlist-chip ${activePlaylistId===p.id?"active":""}" data-playlist-id="${escapeHTML(p.id)}"><span>♫</span><strong>${escapeHTML(p.name)}</strong><small>${p.tracks.length} titre(s)</small></button>${!["motivation","ambiance","afro-rap"].includes(p.id)?`<button class="playlist-delete" type="button" data-delete-playlist="${escapeHTML(p.id)}" aria-label="Supprimer ${escapeHTML(p.name)}">×</button>`:""}</div>`).join("")+`<button type="button" class="playlist-chip playlist-all ${activePlaylistId===null?"active":""}" data-playlist-id="">＋ Toutes les playlists</button>`;
+  }
   function readStoredArray(key) { try { const value=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(value)?value:[]; } catch (_) { return []; } }
   let favorites=readStoredArray(FAVORITES_KEY).filter(i=>Number.isInteger(i)&&i>=0&&i<tracks.length);
   let recentTracks=readStoredArray(RECENT_KEY).filter(i=>Number.isInteger(i)&&i>=0&&i<tracks.length);
@@ -105,7 +123,8 @@ document.addEventListener("DOMContentLoaded", function () {
     let filtered=tracks.map((track,index)=>({track,index})).filter(({track,index})=>
       [track.title,track.artist,track.description,track.style,track.version].join(" ").toLocaleLowerCase("fr").includes(term) &&
       (libraryMode!=="favorites"||favorites.includes(index)) &&
-      (libraryMode!=="recent"||recentTracks.includes(index))
+      (libraryMode!=="recent"||recentTracks.includes(index)) &&
+      (!activePlaylistId || playlists.some(p=>p.id===activePlaylistId&&p.tracks.includes(index)))
     );
     if(libraryMode==="recent") filtered.sort((x,y)=>recentTracks.indexOf(x.index)-recentTracks.indexOf(y.index));
     if (musicCount) musicCount.textContent = filtered.length + " titre(s)";
@@ -124,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <p class="description">${description}</p>
         ${src ? `<audio class="audio-player" controls preload="metadata" src="${escapeHTML(src)}" aria-label="Écouter ${title}"></audio>
           <div class="track-meta"><span class="duration">Durée : chargement…</span><span class="remaining">Restant : --:--</span></div>
-          <div class="track-actions"><a class="mini-button download-track" href="${escapeHTML(src)}" download="${title}.mp3">Télécharger ↓</a><button class="mini-button offline-track" type="button" data-audio="${escapeHTML(src)}" data-title="${title}">Garder hors ligne</button><button class="mini-button share-track" type="button" data-title="${title}">Partager ↗</button></div>
+          <div class="track-actions"><select class="mini-button add-playlist-select" aria-label="Choisir une playlist" data-track-index="${index}"><option value="">Ajouter à…</option>${playlists.map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join("")}</select><button class="mini-button add-to-playlist" type="button" data-track-index="${index}">＋</button><a class="mini-button download-track" href="${escapeHTML(src)}" download="${title}.mp3">Télécharger ↓</a><button class="mini-button offline-track" type="button" data-audio="${escapeHTML(src)}" data-title="${title}">Garder hors ligne</button><button class="mini-button share-track" type="button" data-title="${title}">Partager ↗</button></div>
           <p class="audio-status" aria-live="polite"></p>`
         : `<p class="audio-status">Audio original à ajouter pour activer l'écoute.</p>`}
       </article>`;
@@ -178,7 +197,28 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   }
+  renderPlaylists();
   renderMusic();
+  $("createPlaylist")?.addEventListener("click",()=>{
+    const field=$("playlistName"); const name=(field?.value||"").trim();
+    if(!name){showToast("Donne un nom à ta playlist.");field?.focus();return;}
+    if(playlists.some(p=>p.name.toLocaleLowerCase("fr")===name.toLocaleLowerCase("fr"))){showToast("Cette playlist existe déjà.");return;}
+    playlists.push({id:"custom-"+Date.now().toString(36),name,tracks:[]}); savePlaylists(); renderPlaylists(); renderMusic(musicSearch?.value||""); field.value=""; showToast("Playlist créée !");
+  });
+  $("playlistCollection")?.addEventListener("click",event=>{
+    const del=event.target.closest("[data-delete-playlist]");
+    if(del){const id=del.dataset.deletePlaylist;const p=playlists.find(x=>x.id===id);if(!p||!confirm("Supprimer la playlist « "+p.name+" » ?"))return;playlists=playlists.filter(x=>x.id!==id);if(activePlaylistId===id)activePlaylistId=null;savePlaylists();renderPlaylists();renderMusic(musicSearch?.value||"");return;}
+    const btn=event.target.closest("[data-playlist-id]");if(!btn)return;
+    activePlaylistId=btn.dataset.playlistId||null;renderPlaylists();renderMusic(musicSearch?.value||"");
+  });
+  musicList?.addEventListener("click",event=>{
+    const add=event.target.closest(".add-to-playlist");if(!add)return;
+    const card=add.closest(".music-card");const select=card?.querySelector(".add-playlist-select");
+    const id=select?.value;const index=Number(add.dataset.trackIndex);const p=playlists.find(x=>x.id===id);
+    if(!p){showToast("Choisis d'abord une playlist.");return;}
+    if(!p.tracks.includes(index))p.tracks.push(index);
+    savePlaylists();renderPlaylists();renderMusic(musicSearch?.value||"");showToast("Ajouté à « "+p.name+" » !");
+  });
   $("showAllTracks")?.addEventListener("click",()=>setLibraryMode("all"));
   $("showFavoriteTracks")?.addEventListener("click",()=>setLibraryMode("favorites"));
   $("showRecentTracks")?.addEventListener("click",()=>setLibraryMode("recent"));
