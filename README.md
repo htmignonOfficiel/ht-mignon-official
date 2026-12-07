@@ -1,65 +1,52 @@
 # HT Mignon Official
 
-Site officiel de HT Mignon ATAHORA, artiste congolais : musique, clips, galerie, actualités et contacts.
+Site officiel de HT Mignon ATAHORA : musique, clips, galerie, actualités et contacts.
 
 **Site publié :** https://htmignonofficiel.github.io/ht-mignon-official/  
 **Dépôt :** https://github.com/htmignonOfficiel/ht-mignon-official
 
-## Fichiers principaux
+## Catalogue musical
 
-- `index.html` : structure et sections du site.
-- `style.css` : identité visuelle responsive bleu nuit, bleu électrique et or.
-- `app.js` : menu mobile, recherche musicale, lecteur, durées, partage et affichage des contenus.
-- `content.js` : catalogue des musiques, vidéos, photos et actualités.
-- `manifest.webmanifest`, `sw.js`, `icon.svg` : base de l'application web installable (PWA).
+Le catalogue est alimenté par `content.js`. Les 11 entrées musicales affichées sont :
+
+- YOKA FLOW
+- ZALA PRÊT
+- JE SUIS DIPLÔMÉ
+- DANCE YA MAPUKA
+- MBOKA NANGA
+- TACTIQUE FLOW
+- NAO BOULEZ BA L’AR — version audio chantée avec G BOY 47
+- NAO BOULEZ BA L’AR — version instrumentale
+- ESPOIR
+- JE T’AIME — CHALLENGE NORD-UBANGI
+- KUSSOGO — LA VIE QU’ON MÈNE
+
+Les sept nouveaux fichiers MP3 sont placés dans `assets/music/`. Les quatre titres historiques valides sont conservés à la racine du dépôt. Les anciens fichiers de 2 octets à la racine ne sont pas utilisés par le catalogue.
 
 ## Ajouter une musique
 
-1. Déposez le vrai fichier MP3 dans le dépôt GitHub (de préférence dans `assets/music/`).
-2. Dans `content.js`, ajoutez un objet dans `musics` avec `title`, `artist`, `audio` et `description`.
-3. Exemple :
+1. Déposez le fichier MP3 dans `assets/music/`.
+2. Ajoutez un objet dans le tableau `musics` de `content.js` avec `title`, `artist`, `audio`, `style` et `description`.
+3. Utilisez le chemin exact du fichier, par exemple :
 
 ```js
 {
   title: "NOUVEAU TITRE",
   artist: "HT Mignon",
   audio: "assets/music/nouveau-titre.mp3",
+  style: "Afrobeat",
   description: "Nouvelle sortie officielle"
 }
 ```
 
-Le lecteur affiche la durée réelle quand le navigateur charge les métadonnées audio. Les boutons de téléchargement et de partage sont générés automatiquement.
+## Photos
 
-## Ajouter un clip YouTube
+La galerie ne doit afficher que les images réellement présentes dans le dépôt. Pour ajouter une photo, téléversez-la dans `assets/covers/` puis ajoutez son chemin exact dans le tableau `photos` de `content.js`. En attendant, la galerie affiche un message au lieu d'images cassées.
 
-Dans `content.js`, ajoutez un objet dans `videos` :
+## Publication et mode hors connexion
 
-```js
-{
-  title: "Titre du clip",
-  youtubeId: "IDENTIFIANT_11_CARACTERES",
-  description: "Description du clip"
-}
-```
+Le site est hébergé avec GitHub Pages. Les modifications poussées sur la branche `main` sont publiées automatiquement après le déploiement.
 
-L'identifiant est la partie après `v=` dans une URL YouTube ou après `youtu.be/`.
+L'application web installable (PWA) met en cache les fichiers essentiels. Les morceaux doivent être enregistrés avec le bouton « Garder hors ligne » pendant qu'une connexion Internet est disponible. Les pages et les morceaux enregistrés peuvent ensuite être consultés hors connexion. Les vidéos et les liens vers des plateformes externes nécessitent une connexion.
 
-## Ajouter des photos et actualités
-
-Photos : ajoutez les images dans le dépôt puis renseignez leur chemin dans `photos` :
-
-```js
-{ image: "assets/images/photo-01.jpg", alt: "HT Mignon en séance photo" }
-```
-
-Actualités : ajoutez un objet dans `news` avec une date au format `AAAA-MM-JJ`, un titre et une description.
-
-## Publication et limites
-
-Le site est statique et hébergé avec GitHub Pages. Les modifications poussées sur la branche `main` sont publiées automatiquement après le déploiement de GitHub Pages.
-
-L'espace fans actuel permet le partage du site et l'accès aux réseaux. Il ne stocke pas de commentaires publics ni de comptes utilisateurs : cela nécessiterait un service backend et une politique de confidentialité.
-
-Les fichiers audio de 2 octets présents dans le dépôt ne sont pas des MP3 exploitables. Le lecteur active uniquement les quatre fichiers MP3 valides actuellement présents : YOKA FLOW, ZALA PRÊT, JE SUIS DIPLÔMÉ et DANCE YA MAPUKA. MBOKA NANGA, TACTIQUE FLOW et NAO BOULEZ BA L’AR restent affichés sans bouton de lecture jusqu'à l'ajout de leurs vrais fichiers MP3 dans `assets/music/`.
-
-Les compteurs de lecture affichent la durée et le temps écoulé du lecteur local ; aucun nombre de vues fictif n'est affiché.
+Le lecteur affiche les durées réelles des fichiers audio ; aucun compteur d'écoute fictif n'est utilisé. Les boutons de téléchargement et d'ouverture externe demandent une confirmation.
