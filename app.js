@@ -105,6 +105,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return `<article class="music-card">
         <div class="music-art" aria-hidden="true">♫</div>
         <h3>${title}</h3><p class="artist">${artist}</p>
+        ${track.version ? `<span class="version-tag">${escapeHTML(track.version)}</span>` : ""}
+        ${track.style ? `<p class="genre-tag">Style : ${escapeHTML(track.style)}</p>` : ""}
         <p class="description">${description}</p>
         ${src ? `<audio class="audio-player" controls preload="metadata" src="${escapeHTML(src)}" aria-label="Écouter ${title}"></audio>
           <div class="track-meta"><span class="duration">Durée : chargement…</span><span class="remaining">Restant : --:--</span></div>
