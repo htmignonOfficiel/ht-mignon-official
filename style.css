@@ -40,3 +40,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .genre-tag{color:#8ddcff;background:rgba(22,185,255,.1);border:1px solid rgba(22,185,255,.24)}
 .version-tag{color:#f1ca76;background:rgba(229,185,92,.1);border:1px solid rgba(229,185,92,.28)}
 @media(max-width:680px){.music-motivation{padding:16px;gap:11px}.music-motivation strong{font-size:13px}.music-motivation p{font-size:11px}}
+
+/* Bibliothèque musicale professionnelle */
+.music-tools-pro{align-items:flex-start;flex-wrap:wrap}
+.music-library-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.library-filter{cursor:pointer;min-height:34px}
+.library-filter.active{border-color:var(--electric);background:rgba(22,185,255,.16);color:#fff}
+.shuffle-button{border-color:rgba(229,185,92,.38);color:var(--gold)}
+.music-card{position:relative}
+.favorite-track{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(7,20,38,.88);color:#d9eaff;font-size:21px;cursor:pointer}
+.favorite-track:hover,.favorite-track.is-favorite{color:#ff6686;border-color:#ff6686;background:rgba(255,80,120,.12)}
+@media(max-width:680px){.music-library-actions{width:100%}.library-filter{font-size:10px;padding:7px 9px}.music-tools-pro .search-box{max-width:100%}}
