@@ -318,14 +318,59 @@ document.addEventListener("DOMContentLoaded", function () {
       </article>`).join("") : `<article class="video-card"><div class="video-placeholder"><span>▶</span></div><h3>Retrouvez mes clips officiels</h3><p>Les vidéos seront intégrées ici au fur et à mesure. En attendant, retrouvez-les sur ma chaîne YouTube.</p></article>`;
   }
 
-  // Galerie avec validation des URL d'images.
+  // Galerie photo : images locales compatibles hors ligne + visionneuse plein écran.
   const galleryList = $("galleryList");
   if (galleryList) {
-    const validPhotos = photos.map(photo => typeof photo === "string" ? { image: photo, alt: "HT Mignon" } : photo)
-      .filter(photo => photo.image && (safeURL(photo.image) || !/^[a-z]+:/i.test(photo.image)));
-    galleryList.innerHTML = validPhotos.length ? validPhotos.map(photo => `
-      <img src="${escapeHTML(safeURL(photo.image) || audioURL(photo.image))}" alt="${escapeHTML(photo.alt || "Photo HT Mignon")}" loading="lazy">`).join("")
-      : '<div class="gallery-empty">La galerie officielle sera publiée prochainement. Revenez découvrir les prochaines images !</div>';
+    const validPhotos = photos.map(photo => typeof photo === "string" ? { image: photo, alt: "Photo HT Mignon" } : photo)
+      .filter(photo => photo && photo.image && (safeURL(photo.image) || !/^[a-z]+:/i.test(photo.image)));
+    galleryList.innerHTML = validPhotos.length ? validPhotos.map((photo, index) => {
+      const src = safeURL(photo.image) || audioURL(photo.image);
+      const alt = escapeHTML(photo.alt || "Photo officielle HT Mignon");
+      return `<button class="gallery-item" type="button" data-gallery-index="${index}" aria-label="Agrandir : ${alt}">
+        <img src="${escapeHTML(src)}" alt="${alt}" loading="lazy" decoding="async">
+        <span class="gallery-image-fallback" aria-hidden="true">HT<br><small>MIGNON OFFICIAL</small></span>
+        <span class="gallery-item-caption">${alt}<b>⤢</b></span>
+      </button>`;
+    }).join("") : '<div class="gallery-empty"><strong>Galerie en préparation</strong><p>Les affiches et photos officielles seront visibles ici, y compris hors connexion après leur premier chargement sur cet appareil.</p><span>HT MIGNON · OFFICIAL GALLERY</span></div>';
+
+    galleryList.querySelectorAll(".gallery-item img").forEach(img => {
+      img.addEventListener("error", () => {
+        img.classList.add("image-unavailable");
+        img.closest(".gallery-item")?.classList.add("has-image-error");
+      }, { once: true });
+    });
+    let lightbox = document.getElementById("galleryLightbox");
+    if (!lightbox) {
+      lightbox = document.createElement("dialog");
+      lightbox.id = "galleryLightbox";
+      lightbox.className = "gallery-lightbox";
+      lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Fermer">×</button><button class="lightbox-prev" type="button" aria-label="Photo précédente">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lightbox-next" type="button" aria-label="Photo suivante">›</button>';
+      document.body.appendChild(lightbox);
+    }
+    let currentPhoto = 0;
+    const openPhoto = index => {
+      currentPhoto = index;
+      const photo = validPhotos[currentPhoto];
+      if (!photo) return;
+      const img = lightbox.querySelector("figure img");
+      img.src = safeURL(photo.image) || audioURL(photo.image);
+      img.alt = photo.alt || "Photo officielle HT Mignon";
+      lightbox.querySelector("figcaption").textContent = img.alt;
+      if (!lightbox.open) lightbox.showModal();
+    };
+    galleryList.addEventListener("click", event => {
+      const tile = event.target.closest("[data-gallery-index]");
+      if (tile) openPhoto(Number(tile.dataset.galleryIndex));
+    });
+    lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.querySelector(".lightbox-prev").addEventListener("click", () => openPhoto((currentPhoto - 1 + validPhotos.length) % validPhotos.length));
+    lightbox.querySelector(".lightbox-next").addEventListener("click", () => openPhoto((currentPhoto + 1) % validPhotos.length));
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) lightbox.close(); });
+    document.addEventListener("keydown", event => {
+      if (!lightbox.open) return;
+      if (event.key === "ArrowRight") openPhoto((currentPhoto + 1) % validPhotos.length);
+      if (event.key === "ArrowLeft") openPhoto((currentPhoto - 1 + validPhotos.length) % validPhotos.length);
+    });
   }
 
   // Actualités et dates formatées en français.
