@@ -390,7 +390,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["Facebook · HTmignon243", "https://www.facebook.com/HTmignon243"],
     ["Facebook · Page", "https://www.facebook.com/profile.php?id=61594809815158"],
     ["Facebook · Profil", "https://www.facebook.com/profile.php?id=100082989048852"],
-    ["TikTok · @art_ht_mignon", "https://www.tiktok.com/@art_ht_mignon"],
+    ["TikTok officiel · @art_ht_mignon", "https://www.tiktok.com/@art_ht_mignon"],
     ["TikTok · @htmignonofficiel", "https://www.tiktok.com/@htmignonofficiel"],
     ["YouTube", "https://www.youtube.com/@HTMignonATAHORA"]
   ];
