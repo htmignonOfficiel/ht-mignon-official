@@ -253,7 +253,7 @@ document.addEventListener("DOMContentLoaded", function () {
     button.disabled = true;
     button.textContent = "Enregistrement…";
     try {
-      const cache = await caches.open("ht-mignon-audio-v4");
+      const cache = await caches.open("ht-mignon-audio-v5");
       const existing = await cache.match(audioUrl);
       if (!existing) {
         const response = await fetch(audioUrl, { cache: "no-store" });
