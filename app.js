@@ -408,6 +408,40 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   $("year").textContent = new Date().getFullYear();
 
+  // Installation PWA : proposer une vraie installation quand Android/Chrome l'autorise.
+  let deferredInstallPrompt = null;
+  const installButton = $("installAppButton");
+  const isStandalone = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.matchMedia("(display-mode: fullscreen)").matches ||
+    window.navigator.standalone === true;
+
+  if (installButton) {
+    if (isStandalone()) installButton.hidden = true;
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.hidden = false;
+      installButton.textContent = "⬇ Installer l’application";
+    });
+    installButton.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) {
+        showToast("Ouvre le menu de Chrome puis choisis Installer l’application.");
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+      if (choice && choice.outcome === "accepted") showToast("Installation acceptée. Retrouve HT Mignon dans tes applications.");
+    });
+    window.addEventListener("appinstalled", () => {
+      installButton.hidden = true;
+      deferredInstallPrompt = null;
+      showToast("HT Mignon est installé sur cet appareil.");
+    });
+  }
+
   // Enregistrement du service worker pour la base PWA.
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(registration => registration.update()).catch(error => console.warn("PWA non activée :", error)));
