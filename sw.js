@@ -1,5 +1,5 @@
-const CACHE_NAME = "ht-mignon-v15";
-const AUDIO_CACHE_NAME = "ht-mignon-audio-v4";
+const CACHE_NAME = "ht-mignon-v16";
+const AUDIO_CACHE_NAME = "ht-mignon-audio-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
