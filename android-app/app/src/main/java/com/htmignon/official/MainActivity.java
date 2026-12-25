@@ -17,9 +17,9 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 import android.graphics.Color;
 
-import androidx.activity.ComponentActivity;
+import android.app.Activity;
 
-public class MainActivity extends ComponentActivity {
+public class MainActivity extends Activity {
     private static final String HOME = "https://htmignonofficiel.github.io/ht-mignon-official/?source=android";
     private static final String SITE_HOST = "htmignonofficiel.github.io";
     private WebView webView;
