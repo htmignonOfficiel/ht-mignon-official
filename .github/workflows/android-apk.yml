@@ -41,8 +41,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="android-v1.0.1"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" \
-            --title "HT Mignon Official Android 1.0.1" \
-            --notes "Application Android HT Mignon Official. Compatible Android 6.0 et versions ultérieures."
-          gh release upload "$TAG" release/HT-Mignon-Official.apk --clobber
+          set -euo pipefail
+          TAG="android-v1.0.1-build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$TAG" release/HT-Mignon-Official.apk \
+            --title "HT Mignon Official Android 1.0.1 (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Application Android HT Mignon Official. Compatible Android 6.0 et versions ultérieures. APK compilé automatiquement depuis la branche main."
+          echo "APK publié : https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/HT-Mignon-Official.apk"
