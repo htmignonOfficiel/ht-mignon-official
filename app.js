@@ -408,7 +408,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   $("year").textContent = new Date().getFullYear();
 
-  // Installation PWA : proposer une vraie installation quand Android/Chrome l'autorise.
+  // Installation PWA : bouton toujours visible sur les appareils compatibles.
   let deferredInstallPrompt = null;
   const installButton = $("installAppButton");
   const isStandalone = () =>
@@ -417,23 +417,29 @@ document.addEventListener("DOMContentLoaded", function () {
     window.navigator.standalone === true;
 
   if (installButton) {
-    if (isStandalone()) installButton.hidden = true;
+    if (isStandalone()) {
+      installButton.hidden = true;
+    } else {
+      installButton.hidden = false;
+      installButton.textContent = "⬇ Installer l’application";
+    }
     window.addEventListener("beforeinstallprompt", event => {
       event.preventDefault();
       deferredInstallPrompt = event;
       installButton.hidden = false;
-      installButton.textContent = "⬇ Installer l’application";
     });
     installButton.addEventListener("click", async () => {
       if (!deferredInstallPrompt) {
-        showToast("Ouvre le menu de Chrome puis choisis Installer l’application.");
+        showToast("Sur Android : ouvre le menu ⋮ de Chrome, puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».");
         return;
       }
       deferredInstallPrompt.prompt();
       const choice = await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
-      installButton.hidden = true;
-      if (choice && choice.outcome === "accepted") showToast("Installation acceptée. Retrouve HT Mignon dans tes applications.");
+      if (choice && choice.outcome === "accepted") {
+        installButton.hidden = true;
+        showToast("Installation acceptée. Retrouve HT Mignon dans tes applications.");
+      }
     });
     window.addEventListener("appinstalled", () => {
       installButton.hidden = true;
