@@ -328,10 +328,10 @@ document.addEventListener("DOMContentLoaded", function () {
       const alt = escapeHTML(photo.alt || "Photo officielle HT Mignon");
       return `<button class="gallery-item" type="button" data-gallery-index="${index}" aria-label="Agrandir : ${alt}">
         <img src="${escapeHTML(src)}" alt="${alt}" loading="lazy" decoding="async">
-        <span class="gallery-image-fallback" aria-hidden="true">HT<br><small>MIGNON OFFICIAL</small></span>
+        <span class="gallery-image-fallback" aria-hidden="true">HT<br><small>MIGNON OFFICIEL</small></span>
         <span class="gallery-item-caption">${alt}<b>⤢</b></span>
       </button>`;
-    }).join("") : '<div class="gallery-empty"><strong>Galerie en préparation</strong><p>Les affiches et photos officielles seront visibles ici, y compris hors connexion après leur premier chargement sur cet appareil.</p><span>HT MIGNON · OFFICIAL GALLERY</span></div>';
+    }).join("") : '<div class="gallery-empty"><strong>Galerie en préparation</strong><p>Les affiches et photos officielles seront visibles ici, y compris hors connexion après leur premier chargement sur cet appareil.</p><span>HT MIGNON · GALERIE OFFICIELLE</span></div>';
 
     galleryList.querySelectorAll(".gallery-item img").forEach(img => {
       img.addEventListener("error", () => {
@@ -399,7 +399,7 @@ document.addEventListener("DOMContentLoaded", function () {
     `<a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`).join("");
 
   $("shareButton")?.addEventListener("click", async () => {
-    const shareData = { title: "HT Mignon Official", text: "Découvrez l'univers musical de HT Mignon ATAHORA.", url: window.location.href };
+    const shareData = { title: "HT Mignon Officiel", text: "Découvrez l'univers musical de HT Mignon ATAHORA.", url: window.location.href };
     try {
       if (navigator.share) await navigator.share(shareData);
       else if (navigator.clipboard) { await navigator.clipboard.writeText(shareData.url); showToast("Lien du site copié."); }
@@ -452,5 +452,5 @@ document.addEventListener("DOMContentLoaded", function () {
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(registration => registration.update()).catch(error => console.warn("PWA non activée :", error)));
   }
-  console.info("HT Mignon Official initialisé.");
+  console.info("HT Mignon Officiel initialisé.");
 });
