@@ -1,4 +1,4 @@
-# HT Mignon Official
+# HT Mignon Officiel
 
 Site officiel de HT Mignon ATAHORA : musique, clips, galerie, actualités et contacts.
 
