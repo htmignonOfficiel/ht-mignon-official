@@ -25,6 +25,7 @@ window.HTMignonContent = {
     { image: "assets/music/images/nao-boulez-ba-lar.jpg", alt: "Affiche officielle NAO BOULEZ BA L’AR — HT Mignon feat. G BOY 47" }
   ],
   news: [
+    { title: "DANS LE NOIR — HT Mignon feat. Elil Vince", date: "2026-12-29", description: "Mignon Production et La Team Guerriers présentent DANS LE NOIR, une nouvelle collaboration de HT Mignon avec Elil Vince. Dédicaces et contacts : +243 993 536 905." },
     { title: "Nouveaux audios disponibles", date: "2026-12-07", description: "Découvrez les nouveaux titres de HT Mignon, les collaborations et les deux versions de NAO BOULEZ BA L’AR avec G BOY 47." }
   ]
 };
